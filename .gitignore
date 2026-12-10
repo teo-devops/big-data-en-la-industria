@@ -1,0 +1,58 @@
+# ============================================================
+# Big Data en la Industria · reglas de Git
+# ============================================================
+
+# --- Python -------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Entornos virtuales -------------------------------------
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# --- Jupyter / Colab ----------------------------------------
+.ipynb_checkpoints/
+.virtual_documents/
+# Carpeta de ejemplo que crea Colab en el entorno de ejecución
+sample_data/
+
+# --- Editores y sistema operativo ---------------------------
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# --- Datos de las actividades -------------------------------
+# data/raw/       datos originales (chats exportados, con datos personales)
+# data/processed/ tablas intermedias generadas (pueden incluir autores)
+# Ninguna de las dos se sube. Solo se versionan data/sample/ (sintético),
+# data/README.md y los .gitkeep que mantienen las carpetas.
+**/data/raw/*
+!**/data/raw/.gitkeep
+**/data/processed/*
+!**/data/processed/.gitkeep
+
+# Exports de WhatsApp aunque se dejen fuera de data/raw/
+chat.txt
+chat.md
+_chat.txt
+Chat de WhatsApp*.txt
+WhatsApp Chat*.txt
+*.zip
+
+# Formatos binarios pesados
+*.parquet
+*.feather
+*.h5
+*.pkl

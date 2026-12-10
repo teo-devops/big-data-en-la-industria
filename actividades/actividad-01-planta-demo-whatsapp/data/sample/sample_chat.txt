@@ -1,0 +1,109 @@
+10/12/26, 14:58 - Los mensajes y las llamadas están cifrados de extremo a extremo. Solo las personas en este chat pueden leerlos, escucharlos o compartirlos.
+10/12/26, 14:58 - Alumno F (Operario) creó el grupo "Planta Demo"
+10/12/26, 14:58 - Alumno F (Operario) añadió a Alumno A, Alumno B, Alumno C, Alumno D, Alumno E y Alumno G (Mantenimiento)
+10/12/26, 14:59 - Alumno F (Operario): Arrancamos la simulación a las 15:00. Formato: MAQ-01 | 15:02 | TEMP: 82.5 | VIB: 4.2 | ESTADO: OK
+10/12/26, 15:00 - Alumno A: MAQ-01 | 15:00 | TEMP: 74.1 | VIB: 3.3 | ESTADO: OK
+10/12/26, 15:00 - Alumno B: MAQ-02 | 15:00 | TEMP: 72.1 | VIB: 4.2 | ESTADO: OK
+10/12/26, 15:00 - Alumno C: MAQ-03 | 15:00 | TEMP: 84.0 | VIB: 2.6 | ESTADO: OK
+10/12/26, 15:00 - Alumno D: MAQ-04 | 15:00 | TEMP: 80.5 | VIB: 3.4 | ESTADO: OK
+10/12/26, 15:00 - Alumno E: MAQ-05 | 15:00 | TEMP: 71.4 | VIB: 3.4 | ESTADO: OK
+10/12/26, 15:00 - Alumno A: MAQ-01 | 15:00 | TEMP: 77.2 | VIB: 3.9 | ESTADO: OK
+10/12/26, 15:00 - Alumno B: MAQ-02 | 15:00 | TEMP: 73.3 | VIB: 3.5 | ESTADO: OK
+10/12/26, 15:00 - Alumno C: MAQ-03 | 15:00 | TEMP: 85.6 | VIB: 3.7 | ESTADO: OK
+10/12/26, 15:00 - Alumno D: MAQ-04 | 15:00 | TEMP: 78.1 | VIB: 4.0 | ESTADO: OK
+10/12/26, 15:00 - Alumno E: MAQ-05 | 15:00 | TEMP: 69.7 | VIB: 4.0 | ESTADO: OK
+10/12/26, 15:01 - Alumno A: MAQ-01 | 15:01 | TEMP: 76.9 | VIB: 3.7 | ESTADO: OK
+10/12/26, 15:01 - Alumno B: MAQ-02 | 15:01 | TEMP: 70.6 | VIB: 2.6 | ESTADO: OK
+10/12/26, 15:01 - Alumno C: MAQ-03 | 15:01 | TEMP: 90.2 | VIB: 4.7 | ESTADO: OK
+10/12/26, 15:01 - Alumno D: MAQ-04 | 15:01 | TEMP: 81.5 | VIB: 4.5 | ESTADO: OK
+10/12/26, 15:01 - Alumno E: MAQ-05 | 15:01 | TEMP: 70.1 | VIB: 2.2 | ESTADO: OK
+10/12/26, 15:01 - Alumno A: MAQ-01 | 15:01 | TEMP: 75.2 | VIB: 3.4 | ESTADO: OK
+10/12/26, 15:01 - Alumno B: MAQ-02 | 15:01 | TEMP: 71.0 | VIB: 3.1 | ESTADO: OK
+10/12/26, 15:01 - Alumno C: MAQ-03 | 15:01 | TEMP: 90.6 | VIB: 4.4 | ESTADO: OK
+10/12/26, 15:01 - Alumno D: MAQ-04 | 15:01 | TEMP: 80.4 | VIB: 2.1 | ESTADO: OK
+10/12/26, 15:01 - Alumno E: MAQ-05 | 15:01 | TEMP: 71.1 | VIB: 2.9 | ESTADO: OK
+10/12/26, 15:02 - Alumno A: MAQ-01 | 15:02 | TEMP: 75.6 | VIB: 3.0 | ESTADO: OK
+10/12/26, 15:02 - Alumno B: MAQ-02 | 15:02 | TEMP: 72.4 | VIB: 3.2 | ESTADO: OK
+10/12/26, 15:02 - Alumno C: MAQ-03 | 15:02 | TEMP: 87.7 | VIB: 4.1 | ESTADO: OK
+10/12/26, 15:02 - Alumno D: MAQ-04 | 15:02 | TEMP: 81.3 | VIB: 3.5 | ESTADO: OK
+10/12/26, 15:02 - Alumno E: MAQ-05 | 15:02 | TEMP: 71.0 | VIB: 2.1 | ESTADO: BIEN
+10/12/26, 15:02 - Alumno A: MAQ-01 | 15:02 | TEMP: 76.0 | VIB: 4.3 | ESTADO: OK
+10/12/26, 15:02 - Alumno B: MAQ-02 | 15:02 | TEMP: 70.8 | VIB: 3.0 | ESTADO: OK
+10/12/26, 15:02 - Alumno C: MAQ-03 | 15:02 | TEMP: 92.6 | VIB: 4.2 | ESTADO: OK
+10/12/26, 15:02 - Alumno D: MAQ-04 | 15:02 | TEMP: 80.1 | VIB: 2.1 | ESTADO: OK
+10/12/26, 15:02 - Alumno E: MAQ-05 | 15:02 | TEMP: 68.6 | VIB: 2.3 | ESTADO: OK
+10/12/26, 15:03 - Alumno A: MAQ-01 | 15:03 | TEMP: 73.7 | VIB: 3.8 | ESTADO: OK
+10/12/26, 15:03 - Alumno B: MAQ-02 | 15:03 | TEMP: 73.9 | VIB: 2.3 | ESTADO: OK
+10/12/26, 15:03 - Alumno C: MAQ-03 | 15:03 | TEMP: 92.0 | VIB: 4.4 | ESTADO: OK
+10/12/26, 15:03 - Alumno D: MAQ-04 | 15:03 | TEMP: 79.9 | VIB: 2.6 | ESTADO: OK
+10/12/26, 15:03 - Alumno E: MAQ-05 | 15:03 | TEMP: 71.9 | VIB: 3.6 | ESTADO: OK
+10/12/26, 15:03 - Alumno F (Operario): MAQ-03 está muy caliente, ¿la paramos?
+10/12/26, 15:03 - Alumno A: MAQ-01 | 15:03 | TEMP: 75.8 | VIB: 3.2 | ESTADO: OK
+10/12/26, 15:03 - Alumno B: MAQ-02 15:03 TEMP: 73.1 VIB: 3.2 ESTADO: OK
+10/12/26, 15:03 - Alumno C: MAQ-03 | 15:03 | TEMP: 94.4 | VIB: 5.9 | ESTADO: OK
+10/12/26, 15:03 - Alumno D: MAQ-04 | 15:03 | TEMP: 80.2 | VIB: 3.4 | ESTADO: OK
+10/12/26, 15:03 - Alumno E: MAQ-05 | 15:03 | TEMP: 70.8 | VIB: 2.8 | ESTADO: OK
+10/12/26, 15:03 - Alumno G (Mantenimiento): Esperad, voy a revisar MAQ-03 antes de decidir
+10/12/26, 15:04 - Alumno A: MAQ-01 | 15:04 | TEMP: 77.5 | VIB: 3.3 | ESTADO: OK
+10/12/26, 15:04 - Alumno B: MAQ-02 | 15:04 | TEMP: 71.9 | VIB: 4.2 | ESTADO: OK
+10/12/26, 15:04 - Alumno C: MAQ-03 | 15:04 | TEMP: 92.9 | VIB: 4.3 | ESTADO: OK
+10/12/26, 15:04 - Alumno D: MAQ-04 | 15:04 | TEMP: 78.8 | VIB: 2.1 | ESTADO: OK
+10/12/26, 15:04 - Alumno E: MAQ-05 | 15:04 | TEMP: 70.8 | VIB: 3.5 | ESTADO: OK
+10/12/26, 15:04 - Alumno A: MAQ-01 | 15:04 | TEMP: 75.8 | VIB: 3.3 | ESTADO: ALERTA
+10/12/26, 15:04 - Alumno B: MAQ-02 | 15:04 | TEMP: 71.9 | VIB: 4.3 | ESTADO: OK
+10/12/26, 15:04 - Alumno C: MAQ-03 | 15:04 | TEMP: 92.9 | VIB: 5.0 | ESTADO: OK
+10/12/26, 15:04 - Alumno D: MAQ-04 | 15:04 | TEMP: 80.1 | VIB: 4.1 | ESTADO: OK
+10/12/26, 15:04 - Alumno E: MAQ-05 | 15:04 | TEMP: 71.5 | VIB: 3.4 | ESTADO: OK
+10/12/26, 15:04 - Alumno F (Operario): <Multimedia omitido>
+10/12/26, 15:05 - Alumno A: MAQ-01 | 15:05 | TEMP: 78.0 | VIB: 4.1 | ESTADO: ALERTA
+10/12/26, 15:05 - Alumno B: MAQ-02 | 15:05 | TEMP: 71.1 | VIB: 4.3 | ESTADO: OK
+10/12/26, 15:05 - Alumno C: MAQ-03 | 15:05 | TEMP: 93.0 | VIB: 5.7 | ESTADO: OK
+10/12/26, 15:05 - Alumno D: MAQ-04 | 15:05 | TEMP: 81,4 | VIB: 3.3 | ESTADO: OK
+10/12/26, 15:05 - Alumno E: MAQ-05 | 15:05 | TEMP: 69.8 | VIB: 4.4 | ESTADO: OK
+10/12/26, 15:05 - Alumno A: MAQ-01 | 15:05 | TEMP: 78.3 | VIB: 4.1 | ESTADO: OK
+10/12/26, 15:05 - Alumno B: MAQ-02 | 15:05 | TEMP: 71.9 | VIB: 2.2 | ESTADO: OK
+10/12/26, 15:05 - Alumno C: MAQ-03 | 15:05 | TEMP: 94.7 | VIB: 5.4 | ESTADO: OK
+10/12/26, 15:05 - Alumno D: MAQ-04 | 15:05 | TEMP: 78.0 | VIB: 3.9 | ESTADO: OK
+10/12/26, 15:05 - Alumno E: MAQ-05 | 15:05 | TEMP: 69.6 | VIB: 3.1 | ESTADO: OK
+10/12/26, 15:06 - Alumno A: MAQ-01 | 15:06 | TEMP: 120.0 | VIB: 3.8 | ESTADO: ALERTA
+10/12/26, 15:06 - Alumno B: MAQ-02 | 15:06 | TEMP: 69.6 | VIB: 2.0 | ESTADO: OK
+10/12/26, 15:06 - Alumno C: MAQ-03 | 15:06 | TEMP: 97.2 | VIB: 6.7 | ESTADO: ALERTA
+10/12/26, 15:06 - Alumno D: MAQ-04 | 15:06 | TEMP: 77.9 | VIB: 4.0 | ESTADO: OK
+10/12/26, 15:06 - Alumno E: MAQ-05 | 15:06 | TEMP: 68.7 | VIB: 3.6 | ESTADO: OK
+10/12/26, 15:06 - Alumno G (Mantenimiento): Revisada MAQ-03: rodamiento con holgura.
+Propongo parada al acabar el turno.
+10/12/26, 15:06 - Alumno A: MAQ-01 | 15:06 | TEMP: 77.3 | VIB: 4.4 | ESTADO: OK
+10/12/26, 15:06 - Alumno B: MAQ-02 | 15:06 | TEMP: 72.8 | VIB: 3.6 | ESTADO: OK
+10/12/26, 15:06 - Alumno C: MAQ-03 | 15:06 | TEMP: 96.0 | VIB: 5.4 | ESTADO: ALERTA
+10/12/26, 15:06 - Alumno D: MAQ-04 | 15:06 | TEMP: 80.4 | VIB: 3.9 | ESTADO: OK
+10/12/26, 15:06 - Alumno E: MAQ-05 | 15:06 | TEMP: 72.2 | VIB: 3.2 | ESTADO: OK
+10/12/26, 15:07 - Alumno A: MAQ-01 | 15:07 | TEMP: 77.1 | VIB: 2.3 | ESTADO: OK
+10/12/26, 15:07 - Alumno B: MAQ-02 | 15:07 | TEMP: 70.6 | VIB: 3.5 | ESTADO: OK
+10/12/26, 15:07 - Alumno C: MAQ3 | 15:07 | TEMP 99.2 | VIB: 6.9 | ESTADO: ALERTA
+10/12/26, 15:07 - Alumno D: MAQ-04 | 15:07 | TEMP: 82.3 | VIB: 4.2 | ESTADO: OK
+10/12/26, 15:07 - Alumno E: MAQ-05 | 15:07 | TEMP: 70.0 | VIB: 2.2 | ESTADO: OK
+10/12/26, 15:07 - Alumno A: MAQ-01 | 15:07 | TEMP: 76.8 | VIB: 4.3 | ESTADO: OK
+10/12/26, 15:07 - Alumno B: MAQ-02 | 15:07 | TEMP: 73.4 | VIB: 4.3 | ESTADO: OK
+10/12/26, 15:07 - Alumno C: MAQ-03 | 15:07 | TEMP: 98.5 | VIB: 6.0 | ESTADO: ALERTA
+10/12/26, 15:07 - Alumno D: MAQ-04 | 15:07 | TEMP: 81.5 | VIB: 3.3 | ESTADO: OK
+10/12/26, 15:07 - Alumno E: MAQ-05 | 15:07 | TEMP: 68.5 | VIB: 2.0 | ESTADO: OK
+10/12/26, 15:07 - Alumno F (Operario): MAQ-05, se os han escapado dos lecturas, ojo
+10/12/26, 15:08 - Alumno A: MAQ-01 | 15:08 | TEMP: 74.0 | VIB: 4.2 | ESTADO: OK
+10/12/26, 15:08 - Alumno B: MAQ-02 | 15:08 | TEMP: 69.8
+| VIB: 2.9 | ESTADO: OK
+10/12/26, 15:08 - Alumno C: MAQ-03 | 15:08 | TEMP: 99.7 | VIB: 7.1 | ESTADO: ALERTA
+10/12/26, 15:08 - Alumno D: MAQ-04 | 15:08 | TEMP: 77.6 | VIB: 3.3 | ESTADO: OK
+10/12/26, 15:08 - Alumno A: MAQ-01 | 15:08 | TEMP: 75.1 | VIB: 2.8 | ESTADO: OK
+10/12/26, 15:08 - Alumno B: MAQ-02 | 15:08 | TEMP: 71.1 | VIB: 2.3 | ESTADO: OK
+10/12/26, 15:08 - Alumno C: MAQ-03 | 15:08 | TEMP: 103.5 | VIB: 6.8 | ESTADO: ALERTA
+10/12/26, 15:08 - Alumno D: MAQ-04 | 15:08 | TEMP: 81.5 | VIB: 2.4 | ESTADO: OK
+10/12/26, 15:09 - Alumno A: MAQ-01 | 15:09 | TEMP: 76.1 | VIB: 3.1 | ESTADO: OK
+10/12/26, 15:09 - Alumno B: MAQ-02 | 15:09 | TEMP: 71.2 | VIB: 3.5 | ESTADO: OK
+10/12/26, 15:09 - Alumno C: MAQ-03 | 15:09 | TEMP: 103.1 | VIB: 5.8 | ESTADO: ALERTA
+10/12/26, 15:09 - Alumno D: MAQ-04 | 15:09 | TEMP: 81.0 | VIB: 0.4 | ESTADO: OK
+10/12/26, 15:09 - Alumno E: MAQ-05 | 15:09 | TEMP: 69.5 | VIB: 2.5 | ESTADO: OK
+10/12/26, 15:09 - Alumno A: MAQ-01 | 15:09 | TEMP: 78.1 | VIB: 2.1 | ESTADO: OK
+10/12/26, 15:09 - Alumno C: MAQ-03 | 15:09 | TEMP: 103.3 | VIB: 7.9 | ESTADO: ALERTA
+10/12/26, 15:09 - Alumno D: MAQ-04 | 15:09 | TEMP: 79.8 | VIB: 3.9 | ESTADO: OK
+10/12/26, 15:09 - Alumno E: MAQ-05 | 15:09 | TEMP: 68.4 | VIB: 3.8 | ESTADO: OK
+10/12/26, 15:09 - Alumno F (Operario): Fin de la simulación, gracias a todos 👍
