@@ -2,7 +2,7 @@
 
 Pareja:
 Fecha:
-Ruta elegida (base / reto / caso propio): base
+Ruta elegida (base / reto / caso propio): base y caso propio (Planta Norte)
 
 ## 1. Tabla de resultados
 
@@ -123,12 +123,26 @@ Región de Irlanda (`eu-west-1`), en dólares y sin impuestos. Precios de las li
 
 ## 7. Ruta caso propio: borrador del H4
 <!-- opcional -->
+<!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
+
+Nuestro caso es la Planta Norte: 5 líneas y 500 sensores de temperatura, vibración y presión, con una lectura por segundo cada uno. El laboratorio simuló una lectura cada 10 s; aquí diseñamos para el ritmo real, 500 lecturas/s.
 
 | Decisión | Planta Norte (referencia) | Nuestro caso |
 |---|---|---|
-| ¿Qué necesita reacción en segundos? | Sobrecalentamiento y vibración anómala | |
-| Topics, clave y n.º de particiones | telemetria · sensor_id · 5 | |
-| Ventana y retraso permitido | 1 minuto · 20 s | |
-| Garantía de entrega | Al menos una vez + escritura idempotente | |
-| ¿Qué va al lago y cada cuánto? | Todo, en bloques de 5.000 lecturas | |
-| ¿Qué servicio de AWS usaríais en cada pieza? | MSK o Kinesis · Managed Flink · Firehose · S3 | |
+| ¿Qué necesita reacción en segundos? | Sobrecalentamiento y vibración anómala | Un equipo que se sobrecalienta (S042, L1) y una línea que vibra de forma anómala (L2 por la tarde). Avisan a mantenimiento y al jefe de turno. Los KPI de gold pueden esperar al proceso por lotes |
+| Topics, clave y n.º de particiones | telemetria · sensor_id · 5 | `telemetria`, clave `sensor_id`, 5 particiones en Kafka: conserva el orden de cada sensor y admite hasta 5 consumidores por grupo. En Kinesis basta 1 shard, con la misma clave. `alertas`, clave `linea`, 1 partición: hay muy pocos mensajes |
+| Ventana y retraso permitido | 1 minuto · 20 s | 1 minuto y 20 s. Primer aviso de L2 hacia las 14:01:20, con 554 tardías de 120.613 lecturas (0,5 %). Sin retraso serían 1.230 |
+| Garantía de entrega | Al menos una vez + escritura idempotente | Al menos una vez. En el laboratorio, el nombre del fichero (partición y offsets) evita duplicados en el lago. Firehose no ofrece eso y puede repetir registros: los elimina silver por sensor y fecha. En las alertas, un identificador (regla, línea o sensor, tipo y ventana) evita avisar dos veces |
+| ¿Qué va al lago y cada cuánto? | Todo, en bloques de 5.000 lecturas | Todo, también tardías, repetidas y errores: silver los trata después. Con Firehose, un fichero cada 5 minutos: unas 150.000 lecturas y 21 MB, en lugar de muchos ficheros pequeños |
+| ¿Qué servicio de AWS usaríais en cada pieza? | MSK o Kinesis · Managed Flink · Firehose · S3 | Kinesis Data Streams (bus), Managed Flink (detector), Amazon SNS (avisos), Firehose y S3 (lago), Step Functions (lotes) y Athena (consultas) |
+
+**Qué cambiaríamos respecto al laboratorio**
+
+- **Regla de línea.** Pide 10 lecturas en alarma por minuto. A una lectura por segundo, un solo sensor averiado genera hasta 60 y parecería que falla toda la línea. Exigiríamos varios sensores distintos en alarma; el número se ajustaría con datos históricos.
+- **Avisos repetidos.** El detector publicó 83 alertas en 30 minutos para dos problemas. Enviaríamos un aviso al abrirse la incidencia y otro al cerrarse, no uno por minuto.
+- **Particiones sin datos.** La marca de agua es la mínima de las 5 particiones: si una deja de recibir lecturas, no se cierra ninguna ventana. Flink permite marcar esa partición como inactiva. Además, un sensor callado debería generar su propia alerta.
+- **Caída del detector.** El nuestro guarda las ventanas en memoria y las pierde si se cae. Flink las recupera con *checkpoints*.
+
+**Por qué Kinesis y no MSK.** El caudal es pequeño (500 registros/s y 69,5 KB/s) y cabe en 1 shard, que admite 1.000 registros/s. No hay que dimensionar brokers. MSK interesaría si la planta ya usara Kafka. Con un solo shard no hay margen para que se duplique el número de sensores: habría que añadir otro (unos 12 dólares más al mes).
+
+**Coste.** Los ≈ 230 dólares al mes del apartado 4 no incluyen Managed Flink, SNS ni Step Functions, que habría que sumar.
