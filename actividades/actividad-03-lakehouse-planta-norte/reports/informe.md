@@ -82,7 +82,18 @@ Los errores se apartan en lugar de borrarse por tres motivos: se puede auditar c
 
 En nuestra prueba, la misma pregunta leyó 48 ficheros y tardó 0,217 s en bronze, frente a 1 fichero y 0,005 s en silver y 0,002 s en gold.
 
-## 4. Ruta reto
+## 4. Equivalencias con AWS
+<!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
+
+| En la laptop | En AWS | ¿Qué cambia en producción? |
+|---|---|---|
+| Carpetas `lake/bronze`, `lake/silver` y `lake/gold` | Prefijos de un bucket de Amazon S3 | El almacenamiento se replica en varias zonas y se paga por GB y por petición. Los permisos se dan por prefijo con IAM: los analistas leen gold y silver, y solo el proceso de carga escribe en bronze |
+| `02_generar_bronze.py` | Amazon Data Firehose entregando JSON en S3 | Los datos llegan de forma continua. Firehose cierra cada fichero por tamaño o por tiempo (15 minutos como máximo), así que habría varios por hora y no uno. Puede entregar repetidos: la deduplicación de silver sigue siendo necesaria |
+| `10_bronze_a_silver.sql` | Job de AWS Glue o `CREATE TABLE AS SELECT` en Amazon Athena | Se programa y procesa solo lo nuevo, no todo bronze cada vez. Glue cobra por tiempo de cálculo; Athena, por datos leídos |
+| `lake/catalogo.duckdb` | AWS Glue Data Catalog | Lo comparten Athena, Glue y otros motores. Hay que registrar las particiones nuevas (o usar *partition projection*); si no, Athena no las ve |
+| DuckDB | Amazon Athena (motor Trino) | No hay servidor que mantener y se paga por datos escaneados, no por segundos. Parquet y la partición por fecha y línea, que aquí ahorran tiempo, allí también ahorran dinero |
+
+## 5. Ruta reto
 <!-- opcional -->
 
 ### R1 · Firmware v1
@@ -93,7 +104,7 @@ En nuestra prueba, la misma pregunta leyó 48 ficheros y tardó 0,217 s en bronz
 
 ### R4 · Otra partición
 
-## 5. Ruta caso propio
+## 6. Ruta caso propio
 <!-- opcional -->
 
 | Pregunta | Planta Norte (referencia) | Nuestro caso |
@@ -105,7 +116,7 @@ En nuestra prueba, la misma pregunta leyó 48 ficheros y tardó 0,217 s en bronz
 | ¿Cuál es el grano de la tabla de hechos? | Un sensor durante una hora | |
 | ¿Qué dimensiones necesitáis? | Sensor (del MES) y tiempo (con turno) | |
 
-## 6. Ticket de salida (individual, se responde en el campus)
+## 7. Ticket de salida (individual, se responde en el campus)
 <!-- no-pdf -->
 
 1. Qué guardarías en cada zona en tu caso.
