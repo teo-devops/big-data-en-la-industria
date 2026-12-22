@@ -1,6 +1,6 @@
 # Informe · Lab 3, Lakehouse de la Planta Norte
 
-Pareja:
+Autor: Mateo Gil Martinez
 Fecha:
 Ruta elegida (base / reto / caso propio): base
 
@@ -49,7 +49,7 @@ En el lago se guarda primero el JSON tal como llega y el esquema se aplica al le
 ### Reflexión 2 · Silver y cuarentena
 <!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
-Las 6 filas de más son **reenvíos de lecturas erróneas**. El generador cuenta 1.183 errores originales, pero la cuarentena se separa antes de eliminar duplicados y conserva también las copias. Lo hemos comprobado: hay 1.189 filas y solo 1.183 combinaciones distintas de sensor y fecha. Por eso silver elimina 7.061 duplicados y no 7.067: los otros 6 están en cuarentena. La suma cuadra: 1.447.055 = 1.189 + 7.061 + 1.438.805.
+Las 6 filas de más son **reenvíos de lecturas erróneas**. El generador cuenta 1.183 errores originales, pero la cuarentena se separa antes de eliminar duplicados y conserva también las copias. Lo he comprobado: hay 1.189 filas y solo 1.183 combinaciones distintas de sensor y fecha. Por eso silver elimina 7.061 duplicados y no 7.067: los otros 6 están en cuarentena. La suma cuadra: 1.447.055 = 1.189 + 7.061 + 1.438.805.
 
 Los errores se apartan en lugar de borrarse por tres motivos: se puede auditar cuántos hay y por qué (597 vacíos y 592 con -999), un sensor que falla a menudo es una pista de avería, y si la regla estaba mal se pueden recuperar.
 
@@ -58,11 +58,11 @@ Los errores se apartan en lugar de borrarse por tres motivos: se puede auditar c
 
 > **Asunto: revisar la línea L2 por la tarde y el sensor S042**
 >
-> Hemos analizado los datos del 1 y el 2 de diciembre y hay dos problemas distintos.
+> He analizado los datos del 1 y el 2 de diciembre y hay dos problemas distintos.
 >
-> **Línea L2:** sus 9.272 alarmas de vibración ocurrieron todas en el turno de tarde, los dos días. La vibración media sube de 3,2 a 6,2 mm/s y afecta a los 40 sensores de vibración de la línea, así que no parece un sensor averiado. Recomendamos inspeccionarla hoy a las 14:00 y comparar qué cambia en ese turno: producto, velocidad o carga.
+> **Línea L2:** sus 9.272 alarmas de vibración ocurrieron todas en el turno de tarde, los dos días. La vibración media sube de 3,2 a 6,2 mm/s y afecta a los 40 sensores de vibración de la línea, así que no parece un sensor averiado. Recomiendo inspeccionarla hoy a las 14:00 y comparar qué cambia en ese turno: producto, velocidad o carga.
 >
-> **Sensor S042 (línea L1):** el día 1 no dio ninguna alarma. El día 2 su media horaria subió casi sin pausa de 72,0 °C a 92,6 °C, quedó por encima del umbral de 85 °C desde las 15:00 y acabó con 60 alarmas en 60 lecturas. Recomendamos contrastar la medida con otra sonda y revisar el equipo de inmediato; si la temperatura es real, habría que pararlo.
+> **Sensor S042 (línea L1):** el día 1 no dio ninguna alarma. El día 2 su media horaria subió casi sin pausa de 72,0 °C a 92,6 °C, quedó por encima del umbral de 85 °C desde las 15:00 y acabó con 60 alarmas en 60 lecturas. Recomiendo contrastar la medida con otra sonda y revisar el equipo de inmediato; si la temperatura es real, habría que pararlo.
 >
 > Son solo dos días de datos: muestran dónde y cuándo, pero no la causa.
 
@@ -74,13 +74,13 @@ Los errores se apartan en lugar de borrarse por tres motivos: se puede auditar c
 - **Bronze (A)** conserva los reenvíos, así que algunas lecturas cuentan dos veces en la media.
 - **Gold (C)** calcula una media de medias: primero la de cada sensor en la hora, redondeada a 3 decimales, y después la de la línea. Todos los sensores pesan igual aunque uno tenga 58 lecturas y otro 60. Para que fuera exacta habría que guardar la suma y el número de lecturas.
 
-**(b)** Consultaríamos **gold** para el cuadro de mando y **silver** para análisis nuevos; bronze, solo para reprocesar. Athena cobra por datos escaneados, y con JSON hay que leerlo todo:
+**(b)** Consultaría **gold** para el cuadro de mando y **silver** para análisis nuevos; bronze, solo para reprocesar. Athena cobra por datos escaneados, y con JSON hay que leerlo todo:
 
 - **Bronze:** 2,5 TB en cada consulta, si no se filtra por fecha de llegada.
 - **Silver:** con la reducción medida (32,5×), unos 77 GB en total. Al filtrar por un día y una línea se leería una partición de unos 42 MB.
 - **Gold:** todavía menos, porque ya está agregado.
 
-En nuestra prueba, la misma pregunta leyó 48 ficheros y tardó 0,217 s en bronze, frente a 1 fichero y 0,005 s en silver y 0,002 s en gold.
+En mi prueba, la misma pregunta leyó 48 ficheros y tardó 0,217 s en bronze, frente a 1 fichero y 0,005 s en silver y 0,002 s en gold.
 
 ## 4. Equivalencias con AWS
 <!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->

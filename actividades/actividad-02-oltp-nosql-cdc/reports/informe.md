@@ -1,6 +1,6 @@
 # Informe · Lab 2, Planta 4.0 en tu laptop
 
-Pareja:
+Autor: Mateo Gil Martinez
 Fecha:
 
 ## 1. Tabla de tiempos (Parte 2)
@@ -42,7 +42,7 @@ Resultado al validar a 10 Hz y a 50 Hz:
 |---|---|---|---|
 | `linea` | 1.000 | 5.000 | En el límite a 10 Hz; caliente a 50 Hz |
 | `tipo` | 1.670 | 8.350 | Caliente en ambos casos |
-| **`SENSOR#<id>` (nuestra)** | **10** | **50** | **Aguanta: lejos del límite de unas 1.000 WCU/s** |
+| **`SENSOR#<id>` (la mía)** | **10** | **50** | **Aguanta: lejos del límite de unas 1.000 WCU/s** |
 | `LINEA#<l>#SHARD#<n>` | 50 | 250 | Aguanta, pero para leer un sensor hay que conocer su shard |
 
 Por encima de 1 Hz, la fecha de la SK debe llevar milisegundos. Con precisión de segundos, las lecturas del mismo segundo tendrían la misma clave y se sobrescribirían.

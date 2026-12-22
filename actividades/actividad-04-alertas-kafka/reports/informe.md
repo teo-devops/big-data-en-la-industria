@@ -1,6 +1,6 @@
 # Informe · Lab 4, Alertas en tiempo real con Kafka
 
-Pareja:
+Autor: Mateo Gil Martinez
 Fecha:
 Ruta elegida (base / reto / caso propio): base y caso propio (Planta Norte)
 
@@ -69,14 +69,14 @@ Confirmar después y escribir de forma idempotente da, en la práctica, el efect
 | 60 s, retraso 60 s | 0 | 30 · 22 · 29 · 0 | ≈ 14:02:00 |
 | 300 s, retraso 20 s | 87 | 6 · 5 · 0 · 5 | ≈ 14:05:20 |
 
-Nos quedaríamos con **ventanas de 60 s y 20 s de retraso**. No esperar nada solo adelanta el aviso 20 s y descarta más del doble de lecturas. Esperar 60 s evita las tardías, pero retrasa todos los avisos sin detectar ningún problema nuevo. Las ventanas de 5 minutos avisan de L2 cuatro minutos más tarde y, al promediar más lecturas, dejan de señalar sensores concretos de esa línea.
+Me quedaría con **ventanas de 60 s y 20 s de retraso**. No esperar nada solo adelanta el aviso 20 s y descarta más del doble de lecturas. Esperar 60 s evita las tardías, pero retrasa todos los avisos sin detectar ningún problema nuevo. Las ventanas de 5 minutos avisan de L2 cuatro minutos más tarde y, al promediar más lecturas, dejan de señalar sensores concretos de esa línea.
 
 **La alerta de línea en L1 es engañosa.** La regla salta con 10 o más alarmas del mismo tipo en la ventana. S042 envía una lectura cada 10 s: como mucho 6 por minuto, pero hasta 30 en 5 minutos. Él solo supera el límite y parece que falla toda la línea. Si se alarga la ventana, hay que subir también ese umbral o exigir varios sensores distintos.
 
 ### Reflexión 4 · Reintentos del orquestador
 <!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
-En nuestra ejecución `silver_a_gold` falló una vez, se reintentó a los 2 s y el DAG terminó bien. No pasó nada porque cada tarea **reescribe** su salida completa.
+En mi ejecución `silver_a_gold` falló una vez, se reintentó a los 2 s y el DAG terminó bien. No pasó nada porque cada tarea **reescribe** su salida completa.
 
 Si `bronze_a_silver` **añadiera** filas, un reintento después de haber escrito duplicaría datos. L2 pasaría de 1.698 a 3.396 alarmas en la tarde del 3 de diciembre, y el DAG seguiría marcando «completado». Es un error silencioso, peor que un fallo visible.
 
@@ -106,7 +106,7 @@ Región de Irlanda (`eu-west-1`), en dólares y sin impuestos. Precios de las li
 | En la laptop | En AWS | Qué cambia |
 |---|---|---|
 | Kafka en Docker | Amazon MSK o Kinesis Data Streams | Réplicas en varias zonas; aquí un solo nodo sin réplica |
-| `04_alertas.py` | Managed Service for Apache Flink | Guarda el estado de las ventanas; nuestro detector lo pierde si se cae |
+| `04_alertas.py` | Managed Service for Apache Flink | Guarda el estado de las ventanas; mi detector lo pierde si se cae |
 | `05_al_lago.py` | Amazon Data Firehose | Agrupa por tamaño o tiempo y entrega en S3 sin código propio |
 | `07_orquestar.py` | Step Functions o MWAA (Airflow) | Programación, historial y avisos de fallo |
 
@@ -125,9 +125,9 @@ Región de Irlanda (`eu-west-1`), en dólares y sin impuestos. Precios de las li
 <!-- opcional -->
 <!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
-Nuestro caso es la Planta Norte: 5 líneas y 500 sensores de temperatura, vibración y presión, con una lectura por segundo cada uno. El laboratorio simuló una lectura cada 10 s; aquí diseñamos para el ritmo real, 500 lecturas/s.
+Mi caso es la Planta Norte: 5 líneas y 500 sensores de temperatura, vibración y presión, con una lectura por segundo cada uno. El laboratorio simuló una lectura cada 10 s; aquí diseño para el ritmo real, 500 lecturas/s.
 
-| Decisión | Planta Norte (referencia) | Nuestro caso |
+| Decisión | Planta Norte (referencia) | Mi caso |
 |---|---|---|
 | ¿Qué necesita reacción en segundos? | Sobrecalentamiento y vibración anómala | Un equipo que se sobrecalienta (S042, L1) y una línea que vibra de forma anómala (L2 por la tarde). Avisan a mantenimiento y al jefe de turno. Los KPI de gold pueden esperar al proceso por lotes |
 | Topics, clave y n.º de particiones | telemetria · sensor_id · 5 | `telemetria`, clave `sensor_id`, 5 particiones en Kafka: conserva el orden de cada sensor y admite hasta 5 consumidores por grupo. En Kinesis basta 1 shard, con la misma clave. `alertas`, clave `linea`, 1 partición: hay muy pocos mensajes |
@@ -136,12 +136,12 @@ Nuestro caso es la Planta Norte: 5 líneas y 500 sensores de temperatura, vibrac
 | ¿Qué va al lago y cada cuánto? | Todo, en bloques de 5.000 lecturas | Todo, también tardías, repetidas y errores: silver los trata después. Con Firehose, un fichero cada 5 minutos: unas 150.000 lecturas y 21 MB, en lugar de muchos ficheros pequeños |
 | ¿Qué servicio de AWS usaríais en cada pieza? | MSK o Kinesis · Managed Flink · Firehose · S3 | Kinesis Data Streams (bus), Managed Flink (detector), Amazon SNS (avisos), Firehose y S3 (lago), Step Functions (lotes) y Athena (consultas) |
 
-**Qué cambiaríamos respecto al laboratorio**
+**Qué cambiaría respecto al laboratorio**
 
-- **Regla de línea.** Pide 10 lecturas en alarma por minuto. A una lectura por segundo, un solo sensor averiado genera hasta 60 y parecería que falla toda la línea. Exigiríamos varios sensores distintos en alarma; el número se ajustaría con datos históricos.
-- **Avisos repetidos.** El detector publicó 83 alertas en 30 minutos para dos problemas. Enviaríamos un aviso al abrirse la incidencia y otro al cerrarse, no uno por minuto.
+- **Regla de línea.** Pide 10 lecturas en alarma por minuto. A una lectura por segundo, un solo sensor averiado genera hasta 60 y parecería que falla toda la línea. Exigiría varios sensores distintos en alarma; el número se ajustaría con datos históricos.
+- **Avisos repetidos.** El detector publicó 83 alertas en 30 minutos para dos problemas. Enviaría un aviso al abrirse la incidencia y otro al cerrarse, no uno por minuto.
 - **Particiones sin datos.** La marca de agua es la mínima de las 5 particiones: si una deja de recibir lecturas, no se cierra ninguna ventana. Flink permite marcar esa partición como inactiva. Además, un sensor callado debería generar su propia alerta.
-- **Caída del detector.** El nuestro guarda las ventanas en memoria y las pierde si se cae. Flink las recupera con *checkpoints*.
+- **Caída del detector.** El mío guarda las ventanas en memoria y las pierde si se cae. Flink las recupera con *checkpoints*.
 
 **Por qué Kinesis y no MSK.** El caudal es pequeño (500 registros/s y 69,5 KB/s) y cabe en 1 shard, que admite 1.000 registros/s. No hay que dimensionar brokers. MSK interesaría si la planta ya usara Kafka. Con un solo shard no hay margen para que se duplique el número de sensores: habría que añadir otro (unos 12 dólares más al mes).
 
