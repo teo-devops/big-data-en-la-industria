@@ -2,7 +2,7 @@
 
 Autor: Mateo Gil Martinez
 Fecha:
-Ruta elegida (reto / caso propio):
+Ruta elegida (reto / caso propio): reto
 
 ## 1. El lago en S3
 
@@ -78,8 +78,33 @@ Ruta elegida (reto / caso propio):
 
 ### Reflexión 4 · Un shard olvidado
 
-## 6. Ruta reto o caso propio
+## 6. Ruta reto
 
-![Resultado de la ruta elegida](capturas/11_ruta.png)
+### R1 · Vista de alarmas por línea y turno
 
-### Qué he hecho y qué he observado
+![Vista v_alarmas_linea_turno](capturas/11_reto_vista.png)
+
+Qué he observado:
+
+### R2 · Particiones por hora
+
+| Consulta sobre `stream_hora` | Lecturas | Datos escaneados |
+|---|---|---|
+| Hora con datos | | |
+| Hora sin datos | | |
+
+![Consulta con partición por hora](capturas/12_reto_particiones.png)
+
+Qué he observado:
+
+### R3 · Rechazos a ×30
+
+| Medida | ×10 | ×30 |
+|---|---|---|
+| Lecturas enviadas | | |
+| Rechazos reintentados | | |
+| Lecturas contadas en Athena | | |
+
+![Salida del productor a ×30](capturas/13_reto_rechazos.png)
+
+Qué he observado:

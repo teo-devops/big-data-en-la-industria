@@ -21,6 +21,7 @@ lanzan las mismas preguntas, se mide lo que se paga y se deja la cuenta limpia.
 | [Guía oficial (PDF)](docs/guia-lab5.pdf) | Instrucciones paso a paso y solución de problemas |
 | [Enunciado](docs/enunciado.md) | Resumen de tareas, preguntas, rutas y evaluación |
 | [Análisis](docs/analisis.md) | Resultados esperados, coste y problemas del kit |
+| [Ruta reto](docs/ruta-reto.md) | Los tres retos paso a paso, con lo que debe salir |
 | [Informe](reports/informe.md) | Plantilla de la entrega |
 | [README del kit](docs/readme-kit.md) | El original de `../../zip/lab5-aws.zip` |
 
@@ -29,7 +30,7 @@ lanzan las mismas preguntas, se mide lo que se paga y se deja la cuenta limpia.
 ```text
 actividad-05-planta-norte-aws/
 ├── scripts/         ← kit: comprobar, subir el lago, productor y limpieza
-├── athena/          ← kit: consultas para pegar en el editor de Athena
+├── athena/          ← consultas para el editor de Athena: 01 a 04 del kit, 05 propia (reto)
 ├── entregar.py      ← comprueba las capturas y crea el PDF (no toca AWS)
 ├── docs/            ← guía, enunciado, análisis y README del kit
 ├── reports/         ← informe y capturas
@@ -60,7 +61,7 @@ Los comandos se lanzan desde esta carpeta. Región: `us-east-1`.
 | 2 · Glue | Consola | Crawler `planta-norte` sobre `silver/` y `gold/`, con `LabRole`, base `planta_norte` | ☐ |
 | 3 · Athena | Consola | `athena/01`, `02` y `03`; anotar tiempo y datos escaneados | ☐ |
 | 4 · Streaming | Consola y terminal | Stream `planta-telemetria`, Firehose `planta-a-bronze`, `uv run python scripts/02_productor_kinesis.py --minutos 10`, crawler `planta-stream`, `athena/04` | ☐ |
-| Reto o caso propio | Consola | Obligatorio para C5: ver [enunciado](docs/enunciado.md#rutas) | ☐ |
+| Reto | Consola y terminal | Obligatorio para C5: [ruta reto](docs/ruta-reto.md) y `athena/05_reto.sql` | ☐ |
 | 5 · Limpieza | Terminal y consola | `uv run python scripts/03_limpieza.py` y comprobar en la consola | ☐ |
 
 **No cierres la sesión sin la parte 5**: el stream cobra por hora aunque no reciba datos.
