@@ -18,7 +18,7 @@ si algún sensor se degrada. DuckDB hace de Amazon Athena y `lake/`, de Amazon S
 | [Guía oficial (PDF)](docs/guia-lab3.pdf) | Instrucciones completas, valores de referencia y solución de problemas |
 | [Enunciado](docs/enunciado.md) | Resumen de tareas, preguntas, rutas y evaluación |
 | [Informe](reports/informe.md) | Resultados y borrador de las respuestas |
-| [README del kit](docs/readme-kit.md) | El original de `lab3-local.zip` |
+| [README del kit](docs/readme-kit.md) | El original de `../../zip/lab3-local.zip` |
 
 ## Estructura
 
