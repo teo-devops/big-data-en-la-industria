@@ -42,7 +42,8 @@ No llevan `src/`, `notebooks/` ni `tests/`.
 
 La actividad 04 es la excepción: su kit busca el del Lab 3 en una carpeta vecina
 llamada `lab3-local`. Por eso va dentro de `lab4-local/`, y `entregar.py` crea al
-lado una copia de la actividad 03 que no se versiona.
+lado una copia de la actividad 03 que no se versiona. Aquí esa carpeta se llama
+`recurso-lab3`, y los scripts del kit están adaptados a ese nombre.
 
 ## Nombres
 

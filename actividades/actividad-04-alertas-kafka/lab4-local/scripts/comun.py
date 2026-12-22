@@ -21,7 +21,7 @@ GRUPO_DETECTOR = "detector-alertas"
 GRUPO_LAGO = "escritor-lago"
 
 # Lago del Lab 3 (si existe, el Lab 4 escribe en su zona bronze)
-LAKE_LAB3 = (RAIZ.parent / "lab3-local" / "lake").resolve()
+LAKE_LAB3 = (RAIZ.parent / "recurso-lab3" / "lake").resolve()
 LAKE_LOCAL = RAIZ / "lake"
 
 # Colores en la terminal (se desactivan si la terminal no los admite)

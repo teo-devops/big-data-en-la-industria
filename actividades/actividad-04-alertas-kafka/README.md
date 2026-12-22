@@ -37,8 +37,8 @@ Compara los recuentos con el Anexo A de la guía y se detiene si alguno no coinc
 
 ```text
 actividad-04-alertas-kafka/
-├── lab4-local/     ← kit original (un cambio, ver abajo)
-├── lab3-local/     ← copia de la actividad 03, se rehace en cada ejecución (NO se versiona)
+├── lab4-local/     ← kit original (dos cambios, ver abajo)
+├── recurso-lab3/   ← recurso: copia de la actividad 03, se rehace en cada ejecución (NO se versiona)
 ├── entregar.py     ← ejecuta todo y crea el PDF
 ├── docs/           ← guía
 └── reports/        ← informe, salidas y capturas
@@ -46,13 +46,19 @@ actividad-04-alertas-kafka/
 
 El Lab 4 añade el 3 de diciembre al lago. Lo hace en la copia: la actividad 03 no cambia.
 
+`recurso-lab3/` es la carpeta que la guía y el README del kit llaman `lab3-local`.
+Los scripts del kit ya usan el nombre nuevo; no la renombres ni edites nada dentro.
+
 ## Problemas del kit y cómo se resuelven
 
 | Problema | Efecto | Solución |
 |---|---|---|
 | Los mensajes llevan fecha del 3/12/2026 y Kafka borra los de más de 7 días | Se pierden lecturas, y el reproceso puede decir «Mismo resultado» igualmente | `entregar.py` pone `retention.ms=-1` en los topics |
 | Tras la caída, Kafka tarda en ceder las particiones y `05_al_lago.py` se rinde a los 5 s | Lee 0 mensajes | Relanzarlo con `--inactivo 60` |
-| `08_estimar_volumen.py` espera 3 s y Kafka tarda más en atender a un grupo nuevo | «El topic está vacío» | Espera de 10 s: es la única línea cambiada del kit |
+| `08_estimar_volumen.py` espera 3 s y Kafka tarda más en atender a un grupo nuevo | «El topic está vacío» | Espera de 10 s |
+
+Cambios en el kit: esa espera y el nombre `recurso-lab3` en `comun.py`,
+`00_comprobar_entorno.py` y `07_orquestar.py`.
 
 Si sigues la guía a mano, ejecuta esto justo después de `01_crear_topics.py`:
 

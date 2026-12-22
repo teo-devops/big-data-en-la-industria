@@ -54,6 +54,6 @@ if LAKE_LAB3.exists():
     print(f"\nLago del Lab 3 .... {LAKE_LAB3}  ✓ (el Lab 4 escribirá en su zona bronze)")
 else:
     print(color("\nLago del Lab 3 .... no encontrado junto a esta carpeta.", "amarillo"))
-    print("                    Coloca lab3-local y lab4-local en la misma carpeta para enlazarlos;")
+    print("                    Coloca recurso-lab3 y lab4-local en la misma carpeta para enlazarlos;")
     print("                    si no, el Lab 4 escribirá en lab4-local/lake.")
 print(color(f"\nModo de trabajo: {modo.upper()}. Todo listo: continúa con la Parte 1.", "negrita"))

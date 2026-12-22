@@ -34,7 +34,7 @@ def script_lab3(nombre):
         r = subprocess.run([sys.executable, f"scripts/{nombre}"], cwd=LAB3, capture_output=True, text=True)
         if r.returncode != 0:
             raise RuntimeError((r.stderr or r.stdout).strip().splitlines()[-1])
-        return f"lab3-local/scripts/{nombre} terminó bien"
+        return f"recurso-lab3/scripts/{nombre} terminó bien"
     return tarea
 
 
@@ -78,7 +78,7 @@ def main():
     ap.add_argument("--reintentos", type=int, default=2)
     args = ap.parse_args()
     if not LAKE_LAB3.exists():
-        raise SystemExit("No encuentro lab3-local/lake junto a esta carpeta: este paso necesita el Lab 3.")
+        raise SystemExit("No encuentro recurso-lab3/lake junto a esta carpeta: este paso necesita el Lab 3.")
 
     titulo("Orquestador · DAG del pipeline batch del Lab 3")
     print("   " + "  →  ".join(orden_topologico(DAG)) + "\n")

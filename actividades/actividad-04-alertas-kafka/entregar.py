@@ -5,7 +5,7 @@ Uso (desde la carpeta de la actividad):
   uv run python entregar.py --solo-pdf   no ejecuta nada: rehace el PDF con el informe actual
   uv run python entregar.py --conservar  deja Kafka encendido al terminar
 
-El kit escribe en el lago de «lab3-local», junto a «lab4-local». Para no tocar la
+El kit escribe en el lago de «recurso-lab3», junto a «lab4-local». Para no tocar la
 actividad 03, este script crea ahí una copia nueva en cada ejecución.
 Las reflexiones las escribís vosotros en reports/informe.md; este script no las toca.
 """
@@ -26,7 +26,7 @@ from informe import ErrorEntrega, captura, crear_pdf, ejecutar, extraer, rellena
 
 KIT = RAIZ / "lab4-local"
 LAB3 = RAIZ.parent / "actividad-03-lakehouse-planta-norte"
-COPIA_LAB3 = RAIZ / "lab3-local"
+COPIA_LAB3 = RAIZ / "recurso-lab3"
 REPORTS = RAIZ / "reports"
 SALIDAS = REPORTS / "salidas"
 INFORME = REPORTS / "informe.md"
@@ -48,7 +48,7 @@ def comprobar() -> None:
 
 
 def copiar_lab3() -> None:
-    print("▶ copia de la actividad 03 en lab3-local", flush=True)
+    print("▶ copia de la actividad 03 en recurso-lab3", flush=True)
     shutil.rmtree(COPIA_LAB3, ignore_errors=True)
     for carpeta in ("scripts", "consultas", "datos", "lake"):
         shutil.copytree(LAB3 / carpeta, COPIA_LAB3 / carpeta, ignore=shutil.ignore_patterns("__pycache__"))
