@@ -45,6 +45,9 @@ llamada `lab3-local`. Por eso va dentro de `lab4-local/`, y `entregar.py` crea a
 lado una copia de la actividad 03 que no se versiona. Aquí esa carpeta se llama
 `recurso-lab3`, y los scripts del kit están adaptados a ese nombre.
 
+La actividad 05 también depende de los labs anteriores, pero solo los lee: su kit
+va en la raíz y `scripts/comun.py` apunta directamente a las actividades 03 y 04.
+
 ## Nombres
 
 - Carpeta de actividad: `actividad-NN-nombre-corto` (dos dígitos, minúsculas,

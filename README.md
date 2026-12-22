@@ -15,6 +15,7 @@ sintéticos e informes de resultados.
 | 02 | [OLTP, NoSQL y CDC en tu laptop](actividades/actividad-02-oltp-nosql-cdc/) (Lab 2) | OLTP vs. OLAP, claves en DynamoDB, captura de cambios (CDC), Docker | 📝 Informe en borrador |
 | 03 | [Lakehouse de la Planta Norte](actividades/actividad-03-lakehouse-planta-norte/) (Lab 3) | Bronze/silver/gold, Parquet, particiones, modelo en estrella, DuckDB | 📝 Informe en borrador |
 | 04 | [Alertas en tiempo real con Kafka](actividades/actividad-04-alertas-kafka/) (Lab 4) | Kafka, ventanas y marca de agua, idempotencia, reproceso, orquestación, costes | 📝 Informe en borrador |
+| 05 | [La Planta Norte en AWS](actividades/actividad-05-planta-norte-aws/) (Lab 5) | S3, Glue, Athena, Kinesis, Firehose, coste real y limpieza | ⏳ Preparada, falta ejecutarla |
 
 Leyenda: ✅ activa · 📝 ejecutada, falta revisar y entregar · ⏳ pendiente · 🔒 cerrada (solo consulta)
 
@@ -33,6 +34,7 @@ big-data-en-la-industria/
 │   ├── actividad-02-oltp-nosql-cdc/          ← kit del Lab 2
 │   ├── actividad-03-lakehouse-planta-norte/  ← kit del Lab 3
 │   ├── actividad-04-alertas-kafka/           ← kit del Lab 4
+│   ├── actividad-05-planta-norte-aws/        ← kit del Lab 5
 │   └── actividad-01-planta-demo-whatsapp/
 │       ├── README.md          ← portada de la actividad
 │       ├── pyproject.toml     ← dependencias de la actividad (uv.lock fija versiones)
