@@ -1,0 +1,10 @@
+500 sensores a 50 Hz = 25,000 escrituras/s en la planta
+Límite por clave de partición: ~1,000 WCU/s
+
+Diseño                          claves  % en clave + cargada  WCU/s en esa clave  Veredicto
+A · PK = linea                       5                 20.0%               5,000  CALIENTE: throttling
+B · PK = tipo                        3                 33.4%               8,350  CALIENTE: throttling
+C · PK = SENSOR#<id>               500                  0.2%                  50  ok
+D · PK = LINEA#<l>#SHARD#<n>       100                  1.0%                 250  ok
+
+Prueba otras frecuencias: python 02_analizar_claves.py 1   |   python 02_analizar_claves.py 50

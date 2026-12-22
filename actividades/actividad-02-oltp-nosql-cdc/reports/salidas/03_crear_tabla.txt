@@ -1,0 +1,4 @@
+✓ Tabla Telemetria creada · estado ACTIVE
+  Claves: ['PK(HASH)', 'SK(RANGE)']
+  GSI: ['GSI_Alarmas']
+  Stream: arn:aws:dynamodb:ddblocal:000000000000:table/Telemetria/stream/2026-12-15T20:50:59.790

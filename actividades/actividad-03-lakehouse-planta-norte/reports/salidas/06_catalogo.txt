@@ -1,0 +1,36 @@
+
+======================================================================
+Catálogo del lago: lake/catalogo.duckdb
+======================================================================
+┌────────────────────┬─────────┐
+│       tabla        │  zona   │
+│      varchar       │ varchar │
+├────────────────────┼─────────┤
+│ bronze_telemetria  │ bronze  │
+│ dim_sensor         │ gold    │
+│ dim_tiempo         │ gold    │
+│ fact_lecturas_hora │ gold    │
+│ kpi_linea_hora     │ gold    │
+│ silver_cuarentena  │ silver  │
+│ silver_telemetria  │ silver  │
+└────────────────────┴─────────┘
+
+Esquema de silver_telemetria:
+┌─────────────┬──────────────────────────────────────┐
+│ column_name │             column_type              │
+│   varchar   │               varchar                │
+├─────────────┼──────────────────────────────────────┤
+│ sensor_id   │ VARCHAR                              │
+│ tipo        │ VARCHAR                              │
+│ ts          │ TIMESTAMP WITH TIME ZONE             │
+│ valor       │ DOUBLE                               │
+│ unidad      │ VARCHAR                              │
+│ alarma      │ BOOLEAN                              │
+│ ejes_mm_s   │ STRUCT(x DOUBLE, y DOUBLE, z DOUBLE) │
+│ hora        │ BIGINT                               │
+│ fecha       │ DATE                                 │
+│ linea       │ VARCHAR                              │
+└─────────────┴──────────────────────────────────────┘
+  10 rows                                  2 columns
+
+Siguiente paso: python scripts/07_medir.py

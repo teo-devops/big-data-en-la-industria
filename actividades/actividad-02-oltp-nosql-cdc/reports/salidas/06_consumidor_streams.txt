@@ -1,0 +1,8 @@
+Escuchando 1 shard(s) de arn:aws:dynamodb:ddblocal:000000000000:table/Telemetria/stream/2026-12-15T20:50:59.790
+(Ctrl+C para salir)
+
+{"evento": "INSERT", "secuencia": "000000000000000020001", "antes": null, "despues": {"alarma": false, "SK": "TS#2026-12-01T09:00:00+01:00", "valor": "71.4", "PK": "SENSOR#S042"}}
+{"evento": "MODIFY", "secuencia": "000000000000000020002", "antes": {"alarma": false, "SK": "TS#2026-12-01T09:00:00+01:00", "valor": "71.4", "PK": "SENSOR#S042"}, "despues": {"alarma": true, "SK": "TS#2026-12-01T09:00:00+01:00", "valor": "91.8", "PK": "SENSOR#S042"}}
+{"evento": "REMOVE", "secuencia": "000000000000000020003", "antes": {"alarma": true, "SK": "TS#2026-12-01T09:00:00+01:00", "valor": "91.8", "PK": "SENSOR#S042"}, "despues": null}
+
+Consumidor detenido.

@@ -1,0 +1,12 @@
+
+======================================================================
+Lab 4 · Comprobación del entorno
+======================================================================
+Python ............ 3.12.3 ✓
+kafka-python ...... 2.3.3  ✓
+DuckDB ............ 2.0.1  ✓
+Broker Kafka ...... probando localhost:9092 … responde ✓
+
+Lago del Lab 3 .... /home/i2cat/MasterData/big-data-en-la-industria/actividades/actividad-04-alertas-kafka/lab3-local/lake  ✓ (el Lab 4 escribirá en su zona bronze)
+
+Modo de trabajo: KAFKA. Todo listo: continúa con la Parte 1.

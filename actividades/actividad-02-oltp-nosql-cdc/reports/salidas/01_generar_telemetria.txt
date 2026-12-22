@@ -1,0 +1,7 @@
+✓ 60,000 lecturas (513 en alarma) en /home/i2cat/MasterData/big-data-en-la-industria/actividades/actividad-02-oltp-nosql-cdc/scripts/../datos/telemetria.jsonl
+  Tamaño: 9.6 MB para 120 s de planta
+  Extrapolado a 1 día: 6.9 GB
+  Ejemplos:
+    {"sensor_id": "S001", "linea": "L1", "tipo": "vibracion", "ts": "2026-12-01T06:00:00+01:00", "valor": 3.344, "ejes_mm_s": {"x": 3.298, "y": 3.258, "z": 3.344}, "rpm": 1500, "alarma": false}
+    {"sensor_id": "S002", "linea": "L1", "tipo": "presion", "ts": "2026-12-01T06:00:00+01:00", "valor": 8.42, "unidad": "bar", "alarma": false}
+    {"sensor_id": "S003", "linea": "L1", "tipo": "temperatura", "ts": "2026-12-01T06:00:00+01:00", "valor": 62.31, "unidad": "°C", "firmware": "v2.3.1", "alarma": false}

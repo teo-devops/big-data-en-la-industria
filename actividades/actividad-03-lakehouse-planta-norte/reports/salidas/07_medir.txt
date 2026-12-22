@@ -1,0 +1,54 @@
+
+======================================================================
+Misma pregunta, tres formas de responderla (media de 3 ejecuciones)
+======================================================================
+   Consulta                                         Tiempo   Ficheros   Dif. máx. con B
+   A · Bronze (JSON, todo)                         0.217 s         48              0.01
+   B · Silver (Parquet + poda de particiones)      0.005 s          1              0.00
+   C · Gold (KPI ya agregado)                      0.002 s          1              0.01
+
+   Silver tiene 10 ficheros; bronze, 48.
+   Pregunta para el informe: ¿por qué A y C no dan exactamente lo mismo que B?
+
+======================================================================
+¿Cuántos datos hay que tocar en cada caso?
+======================================================================
+   Bronze completo (JSON) ................ 236,4 MB
+   Silver completo (Parquet) ............. 7,3 MB
+   Silver, solo la partición 2/12 · L2 ... 0,8 MB
+   Gold kpi_linea_hora ................... 0,0 MB
+
+   En Athena se paga por los datos escaneados: compara estas cifras.
+
+   Resultado de la consulta (gold):
+┌───────┬────────┐
+│ hora  │ media  │
+│ int64 │ double │
+├───────┼────────┤
+│     0 │  70.05 │
+│     1 │  69.89 │
+│     2 │  69.95 │
+│     3 │  69.99 │
+│     4 │  69.91 │
+│     5 │  70.09 │
+│     6 │  69.98 │
+│     7 │  69.91 │
+│     8 │  69.79 │
+│     9 │  69.98 │
+│    10 │  70.04 │
+│    11 │  70.02 │
+│    12 │  69.97 │
+│    13 │   70.1 │
+│    14 │  70.05 │
+│    15 │  70.04 │
+│    16 │  70.04 │
+│    17 │  70.04 │
+│    18 │   70.0 │
+│    19 │   70.0 │
+│    20 │  69.99 │
+│    21 │  70.06 │
+│    22 │  69.98 │
+│    23 │  70.06 │
+└───────┴────────┘
+     24 rows    
+

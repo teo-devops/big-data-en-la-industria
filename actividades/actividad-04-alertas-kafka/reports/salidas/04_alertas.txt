@@ -1,0 +1,152 @@
+
+======================================================================
+Detector de alertas · ventanas de 60 s · retraso permitido 20 s (modo kafka)
+======================================================================
+   Esperando lecturas… Lanza ahora el productor en el otro terminal.
+
+   ⏱  marca de agua 13:49:40 · 45 procesadas · 0 tardías · 0 duplicadas
+   ⏱  marca de agua 13:50:00 · 1.038 procesadas · 0 tardías · 2 duplicadas
+   ⏱  marca de agua 13:51:00 · 4.027 procesadas · 0 tardías · 21 duplicadas
+   ⏱  marca de agua 13:52:00 · 6.998 procesadas · 6 tardías · 42 duplicadas
+   ⏱  marca de agua 13:53:00 · 9.986 procesadas · 18 tardías · 54 duplicadas
+   ⏱  marca de agua 13:54:00 · 12.956 procesadas · 35 tardías · 68 duplicadas
+   ⏱  marca de agua 13:55:00 · 15.949 procesadas · 49 tardías · 82 duplicadas
+   ⏱  marca de agua 13:56:00 · 18.961 procesadas · 64 tardías · 100 duplicadas
+   ⏱  marca de agua 13:57:00 · 21.950 procesadas · 73 tardías · 118 duplicadas
+   ⏱  marca de agua 13:58:00 · 24.900 procesadas · 89 tardías · 129 duplicadas
+   ⏱  marca de agua 13:59:00 · 27.893 procesadas · 110 tardías · 147 duplicadas
+   ⏱  marca de agua 14:00:00 · 30.886 procesadas · 122 tardías · 158 duplicadas
+   🔔 LÍNEA L2 · vibracion: 57 lecturas en alarma en 14:00–14:01 (media 6.2, máx. 8.7)
+   🔔 SENSOR S114 (L2, vibracion): media 7.0 > umbral 7 en 14:00–14:01
+   ⏱  marca de agua 14:01:00 · 33.876 procesadas · 130 tardías · 174 duplicadas
+   🔔 LÍNEA L2 · vibracion: 55 lecturas en alarma en 14:01–14:02 (media 6.2, máx. 8.5)
+   🔔 SENSOR S134 (L2, vibracion): media 7.2 > umbral 7 en 14:01–14:02
+   🔔 SENSOR S169 (L2, vibracion): media 7.2 > umbral 7 en 14:01–14:02
+   ⏱  marca de agua 14:02:00 · 36.858 procesadas · 144 tardías · 189 duplicadas
+   🔔 LÍNEA L2 · vibracion: 56 lecturas en alarma en 14:02–14:03 (media 6.2, máx. 9.1)
+   🔔 SENSOR S189 (L2, vibracion): media 7.1 > umbral 7 en 14:02–14:03
+   ⏱  marca de agua 14:03:00 · 39.831 procesadas · 157 tardías · 201 duplicadas
+   🔔 LÍNEA L2 · vibracion: 62 lecturas en alarma en 14:03–14:04 (media 6.2, máx. 9.0)
+   🔔 SENSOR S189 (L2, vibracion): media 7.0 > umbral 7 en 14:03–14:04
+   🔔 SENSOR S164 (L2, vibracion): media 7.1 > umbral 7 en 14:03–14:04
+   ⏱  marca de agua 14:04:00 · 42.819 procesadas · 174 tardías · 213 duplicadas
+   🔔 LÍNEA L2 · vibracion: 51 lecturas en alarma en 14:04–14:05 (media 6.1, máx. 8.9)
+   ⏱  marca de agua 14:05:00 · 45.810 procesadas · 193 tardías · 228 duplicadas
+   🔔 LÍNEA L2 · vibracion: 60 lecturas en alarma en 14:05–14:06 (media 6.2, máx. 8.4)
+   ⏱  marca de agua 14:06:00 · 48.783 procesadas · 201 tardías · 241 duplicadas
+   🔔 LÍNEA L2 · vibracion: 45 lecturas en alarma en 14:06–14:07 (media 6.1, máx. 8.8)
+   🔔 SENSOR S172 (L2, vibracion): media 7.1 > umbral 7 en 14:06–14:07
+   🔔 SENSOR S042 (L1, temperatura): media 86.6 > umbral 85 en 14:06–14:07
+   ⏱  marca de agua 14:07:00 · 51.787 procesadas · 220 tardías · 260 duplicadas
+   🔔 LÍNEA L2 · vibracion: 53 lecturas en alarma en 14:07–14:08 (media 6.2, máx. 8.6)
+   🔔 SENSOR S042 (L1, temperatura): media 87.6 > umbral 85 en 14:07–14:08
+   🔔 SENSOR S109 (L2, vibracion): media 7.4 > umbral 7 en 14:07–14:08
+   🔔 SENSOR S194 (L2, vibracion): media 7.3 > umbral 7 en 14:07–14:08
+   ⏱  marca de agua 14:08:00 · 54.765 procesadas · 232 tardías · 267 duplicadas
+   🔔 LÍNEA L2 · vibracion: 60 lecturas en alarma en 14:08–14:09 (media 6.2, máx. 8.4)
+   ⏱  marca de agua 14:09:00 · 57.766 procesadas · 246 tardías · 285 duplicadas
+   🔔 LÍNEA L2 · vibracion: 57 lecturas en alarma en 14:09–14:10 (media 6.2, máx. 8.6)
+   🔔 SENSOR S157 (L2, vibracion): media 7.1 > umbral 7 en 14:09–14:10
+   🔔 SENSOR S042 (L1, temperatura): media 87.1 > umbral 85 en 14:09–14:10
+   🔔 SENSOR S182 (L2, vibracion): media 7.1 > umbral 7 en 14:09–14:10
+   🔔 SENSOR S194 (L2, vibracion): media 7.1 > umbral 7 en 14:09–14:10
+   ⏱  marca de agua 14:10:00 · 60.767 procesadas · 253 tardías · 305 duplicadas
+   🔔 LÍNEA L2 · vibracion: 61 lecturas en alarma en 14:10–14:11 (media 6.3, máx. 9.2)
+   🔔 SENSOR S119 (L2, vibracion): media 7.0 > umbral 7 en 14:10–14:11
+   🔔 SENSOR S149 (L2, vibracion): media 7.1 > umbral 7 en 14:10–14:11
+   🔔 SENSOR S042 (L1, temperatura): media 86.5 > umbral 85 en 14:10–14:11
+   🔔 SENSOR S164 (L2, vibracion): media 7.0 > umbral 7 en 14:10–14:11
+   ⏱  marca de agua 14:11:00 · 63.713 procesadas · 266 tardías · 322 duplicadas
+   🔔 LÍNEA L2 · vibracion: 57 lecturas en alarma en 14:11–14:12 (media 6.1, máx. 8.9)
+   🔔 SENSOR S137 (L2, vibracion): media 7.1 > umbral 7 en 14:11–14:12
+   ⏱  marca de agua 14:12:00 · 66.716 procesadas · 287 tardías · 341 duplicadas
+   🔔 LÍNEA L2 · vibracion: 64 lecturas en alarma en 14:12–14:13 (media 6.2, máx. 8.7)
+   🔔 SENSOR S042 (L1, temperatura): media 91.8 > umbral 85 en 14:12–14:13
+   🔔 SENSOR S102 (L2, vibracion): media 7.0 > umbral 7 en 14:12–14:13
+   ⏱  marca de agua 14:13:00 · 69.703 procesadas · 295 tardías · 353 duplicadas
+   🔔 LÍNEA L2 · vibracion: 49 lecturas en alarma en 14:13–14:14 (media 6.1, máx. 8.4)
+   🔔 SENSOR S042 (L1, temperatura): media 89.0 > umbral 85 en 14:13–14:14
+   ⏱  marca de agua 14:14:00 · 72.668 procesadas · 313 tardías · 367 duplicadas
+   🔔 LÍNEA L2 · vibracion: 51 lecturas en alarma en 14:14–14:15 (media 6.1, máx. 8.8)
+   🔔 SENSOR S042 (L1, temperatura): media 87.8 > umbral 85 en 14:14–14:15
+   🔔 SENSOR S102 (L2, vibracion): media 7.3 > umbral 7 en 14:14–14:15
+   ⏱  marca de agua 14:15:00 · 75.649 procesadas · 330 tardías · 382 duplicadas
+   🔔 LÍNEA L2 · vibracion: 58 lecturas en alarma en 14:15–14:16 (media 6.2, máx. 9.0)
+   🔔 SENSOR S042 (L1, temperatura): media 90.4 > umbral 85 en 14:15–14:16
+   ⏱  marca de agua 14:16:00 · 78.642 procesadas · 343 tardías · 401 duplicadas
+   🔔 LÍNEA L2 · vibracion: 62 lecturas en alarma en 14:16–14:17 (media 6.2, máx. 8.7)
+   🔔 SENSOR S042 (L1, temperatura): media 88.3 > umbral 85 en 14:16–14:17
+   ⏱  marca de agua 14:17:00 · 81.624 procesadas · 359 tardías · 418 duplicadas
+   🔔 LÍNEA L2 · vibracion: 50 lecturas en alarma en 14:17–14:18 (media 6.1, máx. 9.0)
+   🔔 SENSOR S042 (L1, temperatura): media 92.5 > umbral 85 en 14:17–14:18
+   ⏱  marca de agua 14:18:00 · 84.598 procesadas · 376 tardías · 431 duplicadas
+   🔔 LÍNEA L2 · vibracion: 55 lecturas en alarma en 14:18–14:19 (media 6.2, máx. 8.5)
+   🔔 SENSOR S042 (L1, temperatura): media 93.5 > umbral 85 en 14:18–14:19
+   ⏱  marca de agua 14:19:00 · 87.590 procesadas · 391 tardías · 445 duplicadas
+   🔔 LÍNEA L2 · vibracion: 52 lecturas en alarma en 14:19–14:20 (media 6.2, máx. 8.8)
+   🔔 SENSOR S119 (L2, vibracion): media 7.1 > umbral 7 en 14:19–14:20
+   🔔 SENSOR S157 (L2, vibracion): media 7.3 > umbral 7 en 14:19–14:20
+   🔔 SENSOR S042 (L1, temperatura): media 92.8 > umbral 85 en 14:19–14:20
+   ⏱  marca de agua 14:20:00 · 90.573 procesadas · 407 tardías · 452 duplicadas
+   🔔 LÍNEA L2 · vibracion: 50 lecturas en alarma en 14:20–14:21 (media 6.1, máx. 8.8)
+   🔔 SENSOR S149 (L2, vibracion): media 7.1 > umbral 7 en 14:20–14:21
+   🔔 SENSOR S042 (L1, temperatura): media 94.0 > umbral 85 en 14:20–14:21
+   ⏱  marca de agua 14:21:00 · 93.554 procesadas · 421 tardías · 466 duplicadas
+   🔔 LÍNEA L2 · vibracion: 60 lecturas en alarma en 14:21–14:22 (media 6.2, máx. 8.5)
+   🔔 SENSOR S042 (L1, temperatura): media 93.4 > umbral 85 en 14:21–14:22
+   🔔 SENSOR S112 (L2, vibracion): media 7.2 > umbral 7 en 14:21–14:22
+   ⏱  marca de agua 14:22:00 · 96.533 procesadas · 435 tardías · 481 duplicadas
+   🔔 LÍNEA L2 · vibracion: 61 lecturas en alarma en 14:22–14:23 (media 6.2, máx. 8.7)
+   🔔 SENSOR S042 (L1, temperatura): media 93.5 > umbral 85 en 14:22–14:23
+   🔔 SENSOR S197 (L2, vibracion): media 7.4 > umbral 7 en 14:22–14:23
+   🔔 SENSOR S112 (L2, vibracion): media 7.0 > umbral 7 en 14:22–14:23
+   ⏱  marca de agua 14:23:00 · 99.516 procesadas · 452 tardías · 497 duplicadas
+   🔔 LÍNEA L2 · vibracion: 48 lecturas en alarma en 14:23–14:24 (media 6.2, máx. 8.9)
+   🔔 SENSOR S042 (L1, temperatura): media 97.9 > umbral 85 en 14:23–14:24
+   🔔 SENSOR S142 (L2, vibracion): media 7.2 > umbral 7 en 14:23–14:24
+   ⏱  marca de agua 14:24:00 · 102.516 procesadas · 465 tardías · 515 duplicadas
+   🔔 LÍNEA L2 · vibracion: 48 lecturas en alarma en 14:24–14:25 (media 6.2, máx. 8.5)
+   🔔 SENSOR S042 (L1, temperatura): media 96.1 > umbral 85 en 14:24–14:25
+   ⏱  marca de agua 14:25:00 · 105.489 procesadas · 476 tardías · 532 duplicadas
+   🔔 LÍNEA L2 · vibracion: 63 lecturas en alarma en 14:25–14:26 (media 6.3, máx. 9.0)
+   🔔 SENSOR S042 (L1, temperatura): media 94.7 > umbral 85 en 14:25–14:26
+   🔔 SENSOR S144 (L2, vibracion): media 7.1 > umbral 7 en 14:25–14:26
+   ⏱  marca de agua 14:26:00 · 108.455 procesadas · 492 tardías · 545 duplicadas
+   🔔 LÍNEA L2 · vibracion: 68 lecturas en alarma en 14:26–14:27 (media 6.3, máx. 8.5)
+   🔔 SENSOR S042 (L1, temperatura): media 98.5 > umbral 85 en 14:26–14:27
+   🔔 SENSOR S119 (L2, vibracion): media 7.4 > umbral 7 en 14:26–14:27
+   🔔 SENSOR S169 (L2, vibracion): media 7.4 > umbral 7 en 14:26–14:27
+   ⏱  marca de agua 14:27:00 · 111.459 procesadas · 513 tardías · 559 duplicadas
+   🔔 LÍNEA L2 · vibracion: 55 lecturas en alarma en 14:27–14:28 (media 6.1, máx. 8.7)
+   🔔 SENSOR S042 (L1, temperatura): media 95.7 > umbral 85 en 14:27–14:28
+   ⏱  marca de agua 14:28:00 · 114.446 procesadas · 532 tardías · 578 duplicadas
+   🔔 LÍNEA L2 · vibracion: 58 lecturas en alarma en 14:28–14:29 (media 6.2, máx. 9.0)
+   🔔 SENSOR S042 (L1, temperatura): media 101.0 > umbral 85 en 14:28–14:29
+   🔔 SENSOR S119 (L2, vibracion): media 7.3 > umbral 7 en 14:28–14:29
+   🔔 SENSOR S129 (L2, vibracion): media 7.2 > umbral 7 en 14:28–14:29
+   ⏱  marca de agua 14:29:00 · 117.398 procesadas · 542 tardías · 602 duplicadas
+   🔔 LÍNEA L2 · vibracion: 61 lecturas en alarma en 14:29–14:30 (media 6.2, máx. 8.7)
+   🔔 SENSOR S042 (L1, temperatura): media 99.0 > umbral 85 en 14:29–14:30
+   🔔 SENSOR S164 (L2, vibracion): media 7.4 > umbral 7 en 14:29–14:30
+
+======================================================================
+Resumen del detector
+======================================================================
+   Lecturas leídas ............ 120.613
+   Procesadas ................. 119.388
+   Duplicadas descartadas ..... 610
+   Tardías descartadas ........ 554
+   Con error (-999) ........... 61
+   Alertas publicadas ......... 83
+
+   Alertas por regla, línea y tipo:
+     linea   L2  vibracion      30
+     sensor  L1  temperatura    22
+     sensor  L2  vibracion      31
+
+   Primera alerta de cada problema:
+     14:00  linea   L2  vibracion    toda la línea
+     14:00  sensor  L2  vibracion    19 sensores
+     14:06  sensor  L1  temperatura  S042
+
+   Guardado en resultados/alertas_detector-alertas.json

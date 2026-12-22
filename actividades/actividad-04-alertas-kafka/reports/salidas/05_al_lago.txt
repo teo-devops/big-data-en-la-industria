@@ -1,0 +1,33 @@
+
+======================================================================
+Escritor al lago (modo kafka) → /home/i2cat/MasterData/big-data-en-la-industria/actividades/actividad-04-alertas-kafka/lab3-local/lake/bronze/telemetria
+======================================================================
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=13/kafka_p0_0005000-0009999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=13/kafka_p1_0005000-0009999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=13/kafka_p2_0000000-0004999.jsonl  (5.000 lecturas) sobrescrito (ya existía: idempotente)
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=13/kafka_p3_0000000-0004999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=13/kafka_p4_0000000-0004999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p0_0010000-0014999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p1_0010000-0014999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p2_0005000-0009999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=13/kafka_p3_0005000-0009999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p0_0015000-0019999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p1_0015000-0019999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p2_0010000-0014999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=13/kafka_p4_0005000-0009999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p3_0010000-0014999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p4_0010000-0014999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p3_0015000-0019999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p4_0015000-0019999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p4_0020000-0024999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p0_0020000-0023647.jsonl  (3.648 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p1_0020000-0024836.jsonl  (4.837 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p2_0015000-0019775.jsonl  (4.776 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p3_0020000-0022926.jsonl  (2.927 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=14/kafka_p4_0025000-0029424.jsonl  (4.425 lecturas) nuevo
+
+   Mensajes leídos ............ 110.613
+   Ficheros escritos .......... 23  (sobrescritos: 1)
+   Destino .................... /home/i2cat/MasterData/big-data-en-la-industria/actividades/actividad-04-alertas-kafka/lab3-local/lake/bronze/telemetria
+
+Siguiente paso: python scripts/06_reprocesar.py

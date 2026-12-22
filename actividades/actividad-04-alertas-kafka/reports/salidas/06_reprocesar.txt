@@ -1,0 +1,15 @@
+
+======================================================================
+Reproceso desde el principio del log · grupo nuevo «reproceso-1797935276» (modo kafka)
+======================================================================
+   ventana 60 s · retraso permitido 20 s · leyendo…
+
+   regla   línea tipo         en directo  reproceso
+   linea   L2    vibracion            30         30
+   sensor  L1    temperatura          22         22
+   sensor  L2    vibracion            31         31
+
+   Lecturas: 120.613 en directo · 120.613 en el reproceso
+   Tardías:  554 en directo · 554 en el reproceso
+
+   ¿Mismo resultado? Sí ✓

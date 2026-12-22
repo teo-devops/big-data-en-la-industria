@@ -1,0 +1,16 @@
+[project]
+name = "alertas-kafka"
+version = "0.1.0"
+description = "Actividad 04 de Big Data en la Industria: alertas en tiempo real con Kafka (Lab 4)"
+readme = "README.md"
+requires-python = ">=3.10"
+# Mismas dependencias que lab4-local/requirements.txt.
+dependencies = ["kafka-python==2.3.3", "duckdb>=1.1"]
+
+# Solo para entregar.py: pasa el informe de Markdown a PDF.
+[dependency-groups]
+dev = ["markdown>=3.6"]
+
+# El kit son scripts sueltos, no un paquete instalable.
+[tool.uv]
+package = false

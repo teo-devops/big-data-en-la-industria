@@ -1,0 +1,43 @@
+# Lab 2 local · Planta 4.0 en tu laptop
+# Big Data en la Industria · Sesión 2
+#
+# PostgreSQL  -> hace el papel de Amazon RDS for PostgreSQL
+# DynamoDB Local -> emulador oficial de Amazon DynamoDB (con DynamoDB Streams)
+#
+# Arranque:   docker compose up -d
+# Parada:     docker compose down        (añade -v para borrar los datos)
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: lab2-postgres
+    environment:
+      POSTGRES_USER: planta
+      POSTGRES_PASSWORD: planta
+      POSTGRES_DB: planta
+    # wal_level=logical habilita la decodificación lógica del WAL (base del CDC)
+    command: >
+      postgres
+      -c wal_level=logical
+      -c max_replication_slots=4
+      -c max_wal_senders=4
+      -c shared_buffers=256MB
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql/00_esquema.sql:/docker-entrypoint-initdb.d/00_esquema.sql:ro
+      - ./sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U planta -d planta"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    container_name: lab2-dynamodb
+    # -sharedDb: una única base para cualquier región/credencial
+    # -inMemory: rápido y sin ficheros; los datos se pierden al parar el contenedor
+    command: "-jar DynamoDBLocal.jar -sharedDb -inMemory"
+    ports:
+      - "8000:8000"

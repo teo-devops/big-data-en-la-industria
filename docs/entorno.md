@@ -79,6 +79,6 @@ Registrar el kernel de una actividad nueva:
 
 ```bash
 for actividad in actividades/*/; do
-  (cd "$actividad" && uv run python -m unittest discover -s tests)
+  [ -d "$actividad/tests" ] && (cd "$actividad" && uv run python -m unittest discover -s tests)
 done
 ```

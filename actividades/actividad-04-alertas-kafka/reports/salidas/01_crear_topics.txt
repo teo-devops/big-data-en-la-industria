@@ -1,0 +1,8 @@
+
+======================================================================
+Creando topics (modo kafka)
+======================================================================
+   telemetria   5 particiones   creado
+   alertas      1 particiones   creado
+
+Siguiente paso: python scripts/03_inspeccionar.py  (verás los topics vacíos)

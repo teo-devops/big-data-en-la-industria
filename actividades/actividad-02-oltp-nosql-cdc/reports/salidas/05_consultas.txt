@@ -1,0 +1,29 @@
+
+P1 · Últimas 5 lecturas de S042
+  Devueltos: 5 · Examinados: 5
+    {'sensor_id': 'S042', 'ts': '2026-12-01T06:00:39+01:00', 'valor': Decimal('57.96')}
+    {'sensor_id': 'S042', 'ts': '2026-12-01T06:00:38+01:00', 'valor': Decimal('70.55')}
+    {'sensor_id': 'S042', 'ts': '2026-12-01T06:00:37+01:00', 'valor': Decimal('68.13')}
+    {'sensor_id': 'S042', 'ts': '2026-12-01T06:00:36+01:00', 'valor': Decimal('69.44')}
+    {'sensor_id': 'S042', 'ts': '2026-12-01T06:00:35+01:00', 'valor': Decimal('56.91')}
+
+P2 · S042 entre 06:00:10 y 06:00:20
+  Devueltos: 11 · Examinados: 11
+    {'sensor_id': 'S042', 'ts': '2026-12-01T06:00:10+01:00', 'valor': Decimal('66.06')}
+    {'sensor_id': 'S042', 'ts': '2026-12-01T06:00:11+01:00', 'valor': Decimal('71.41')}
+    {'sensor_id': 'S042', 'ts': '2026-12-01T06:00:12+01:00', 'valor': Decimal('72.83')}
+    {'sensor_id': 'S042', 'ts': '2026-12-01T06:00:13+01:00', 'valor': Decimal('65.7')}
+    {'sensor_id': 'S042', 'ts': '2026-12-01T06:00:14+01:00', 'valor': Decimal('75.16')}
+    … y 6 más
+
+P3 · Alarmas de la línea L2
+  Devueltos: 24 · Examinados: 24
+    {'sensor_id': 'S197', 'tipo': 'presion', 'ts': '2026-12-01T06:00:39+01:00', 'valor': Decimal('9.54')}
+    {'sensor_id': 'S184', 'tipo': 'vibracion', 'ts': '2026-12-01T06:00:39+01:00', 'valor': Decimal('7.166')}
+    {'sensor_id': 'S181', 'tipo': 'vibracion', 'ts': '2026-12-01T06:00:35+01:00', 'valor': Decimal('7.185')}
+    {'sensor_id': 'S160', 'tipo': 'vibracion', 'ts': '2026-12-01T06:00:34+01:00', 'valor': Decimal('7.993')}
+    {'sensor_id': 'S199', 'tipo': 'vibracion', 'ts': '2026-12-01T06:00:34+01:00', 'valor': Decimal('7.145')}
+    … y 19 más
+
+Anti-patrón · P3 con Scan + FilterExpression
+  Devueltos: 24 · Examinados: 20000  <- se paga por todo lo examinado

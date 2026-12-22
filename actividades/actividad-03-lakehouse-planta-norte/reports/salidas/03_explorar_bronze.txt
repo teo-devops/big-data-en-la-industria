@@ -1,0 +1,69 @@
+
+======================================================================
+1 · Esquema inferido al leer (schema-on-read)
+======================================================================
+┌─────────────┬──────────────────────────────────────┐
+│ column_name │             column_type              │
+│   varchar   │               varchar                │
+├─────────────┼──────────────────────────────────────┤
+│ sensor_id   │ VARCHAR                              │
+│ linea       │ VARCHAR                              │
+│ tipo        │ VARCHAR                              │
+│ ts          │ JSON                                 │
+│ valor       │ JSON                                 │
+│ unidad      │ VARCHAR                              │
+│ alarma      │ BOOLEAN                              │
+│ ejes_mm_s   │ STRUCT(x DOUBLE, y DOUBLE, z DOUBLE) │
+│ rpm         │ BIGINT                               │
+│ firmware    │ VARCHAR                              │
+│ id_sensor   │ VARCHAR                              │
+│ hora        │ VARCHAR                              │
+│ ingest_date │ DATE                                 │
+└─────────────┴──────────────────────────────────────┘
+  13 rows                                  2 columns
+
+Fíjate: hay dos columnas de sensor (sensor_id e id_sensor) y ts / valor son de tipo JSON.
+
+======================================================================
+2 · ¿Cuántas lecturas y de qué forma llegan?
+======================================================================
+┌─────────────────────────┬─────────┬────────────┬──────────┐
+│         formato         │ tipo_ts │ tipo_valor │ lecturas │
+│         varchar         │ varchar │  varchar   │  int64   │
+├─────────────────────────┼─────────┼────────────┼──────────┤
+│ firmware v2 (sensor_id) │ VARCHAR │ DOUBLE     │  1301277 │
+│ firmware v1 (id_sensor) │ UBIGINT │ VARCHAR    │   144709 │
+│ firmware v2 (sensor_id) │ VARCHAR │ NULL       │      536 │
+│ firmware v2 (sensor_id) │ VARCHAR │ BIGINT     │      533 │
+└─────────────────────────┴─────────┴────────────┴──────────┘
+
+
+======================================================================
+3 · Problemas de calidad (veracidad)
+======================================================================
+┌────────────────────────────────┬───────┐
+│            problema            │ filas │
+│            varchar             │ int64 │
+├────────────────────────────────┼───────┤
+│ duplicados (mismo sensor y ts) │  7067 │
+│ valor = -999 (código de error) │   533 │
+│ valor vacío (null)             │   536 │
+└────────────────────────────────┴───────┘
+
+
+======================================================================
+4 · Cinco lecturas al azar, tal cual llegaron
+======================================================================
+┌───────────┬───────────┬─────────────┬─────────────────────────────┬─────────┬─────────┬─────────────┬─────────┐
+│ sensor_id │ id_sensor │    tipo     │             ts              │  valor  │ alarma  │ ingest_date │  hora   │
+│  varchar  │  varchar  │   varchar   │            json             │  json   │ boolean │    date     │ varchar │
+├───────────┼───────────┼─────────────┼─────────────────────────────┼─────────┼─────────┼─────────────┼─────────┤
+│ S329      │ NULL      │ vibracion   │ "2026-12-01T02:10:00+01:00" │ 3.208   │ false   │ 2026-12-01  │ 02      │
+│ S080      │ NULL      │ temperatura │ "2026-12-01T01:09:00+01:00" │ 66.063  │ false   │ 2026-12-01  │ 01      │
+│ S030      │ NULL      │ temperatura │ "2026-12-01T00:03:00+01:00" │ 75.048  │ false   │ 2026-12-01  │ 00      │
+│ NULL      │ S087      │ vibracion   │ 1796079900                  │ "3.958" │ false   │ 2026-12-01  │ 00      │
+│ NULL      │ S307      │ vibracion   │ 1796087160                  │ "4.699" │ false   │ 2026-12-01  │ 02      │
+└───────────┴───────────┴─────────────┴─────────────────────────────┴─────────┴─────────┴─────────────┴─────────┘
+
+
+Siguiente paso: python scripts/04_bronze_a_silver.py

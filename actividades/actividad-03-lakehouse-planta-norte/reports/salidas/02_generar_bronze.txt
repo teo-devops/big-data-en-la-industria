@@ -1,0 +1,64 @@
+
+======================================================================
+Generando BRONZE · 2 días, una lectura cada 60 s por sensor
+======================================================================
+   Maestro de sensores ........ datos/maestro_sensores.csv (500 sensores)
+
+   hora   1/48  ·  30.136 líneas
+   hora   2/48  ·  60.261 líneas
+   hora   3/48  ·  90.423 líneas
+   hora   4/48  ·  120.601 líneas
+   hora   5/48  ·  150.730 líneas
+   hora   6/48  ·  180.896 líneas
+   hora   7/48  ·  211.010 líneas
+   hora   8/48  ·  241.134 líneas
+   hora   9/48  ·  271.279 líneas
+   hora  10/48  ·  301.430 líneas
+   hora  11/48  ·  331.573 líneas
+   hora  12/48  ·  361.716 líneas
+   hora  13/48  ·  391.853 líneas
+   hora  14/48  ·  422.018 líneas
+   hora  15/48  ·  452.159 líneas
+   hora  16/48  ·  482.305 líneas
+   hora  17/48  ·  512.459 líneas
+   hora  18/48  ·  542.580 líneas
+   hora  19/48  ·  572.753 líneas
+   hora  20/48  ·  602.895 líneas
+   hora  21/48  ·  633.040 líneas
+   hora  22/48  ·  663.202 líneas
+   hora  23/48  ·  693.344 líneas
+   hora  24/48  ·  723.494 líneas
+   hora  25/48  ·  753.629 líneas
+   hora  26/48  ·  783.779 líneas
+   hora  27/48  ·  813.936 líneas
+   hora  28/48  ·  844.071 líneas
+   hora  29/48  ·  874.217 líneas
+   hora  30/48  ·  904.353 líneas
+   hora  31/48  ·  934.496 líneas
+   hora  32/48  ·  964.661 líneas
+   hora  33/48  ·  994.791 líneas
+   hora  34/48  ·  1.024.941 líneas
+   hora  35/48  ·  1.055.111 líneas
+   hora  36/48  ·  1.085.256 líneas
+   hora  37/48  ·  1.115.399 líneas
+   hora  38/48  ·  1.145.566 líneas
+   hora  39/48  ·  1.175.693 líneas
+   hora  40/48  ·  1.205.840 líneas
+   hora  41/48  ·  1.235.983 líneas
+   hora  42/48  ·  1.266.133 líneas
+   hora  43/48  ·  1.296.289 líneas
+   hora  44/48  ·  1.326.459 líneas
+   hora  45/48  ·  1.356.604 líneas
+   hora  46/48  ·  1.386.755 líneas
+   hora  47/48  ·  1.416.911 líneas
+   hora  48/48  ·  1.447.055 líneas   ⏱  Generación: 5.29 s
+
+
+   Líneas escritas ............ 1.447.055
+   Duplicadas (reenvíos) ...... 7.067
+   Errores (-999 o nulo) ...... 1.183
+   Llegadas tarde ............. 912
+   Ficheros ................... 48
+   Tamaño de bronze ........... 236,4 MB
+
+Siguiente paso: python scripts/03_explorar_bronze.py

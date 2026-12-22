@@ -1,0 +1,10 @@
+
+======================================================================
+Lab 3 · Comprobación del entorno
+======================================================================
+Python ............ 3.12.3  ✓
+DuckDB ............ 2.0.1  ✓
+Consulta de prueba  hola, lakehouse  ✓
+Disco libre ....... 182.9 GB ✓
+
+Todo listo: continúa con la Parte 1.

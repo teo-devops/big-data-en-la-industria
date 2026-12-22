@@ -1,0 +1,3 @@
+✓ 20,000 ítems cargados (168 en alarma) en 5.9 s (3,362 ítems/s)
+  Ítem de ejemplo:
+    {'sensor_id': 'S002', 'unidad': 'bar', 'tipo': 'presion', 'alarma': False, 'SK': 'TS#2026-12-01T06:00:00+01:00', 'valor': Decimal('8.42'), 'PK': 'SENSOR#S002', 'linea': 'L1', 'ts': '2026-12-01T06:00:00+01:00'}

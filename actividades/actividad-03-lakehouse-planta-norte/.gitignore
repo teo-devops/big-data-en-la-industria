@@ -1,0 +1,4 @@
+lake/
+datos/ventas/
+.venv/
+__pycache__/

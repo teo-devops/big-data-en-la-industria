@@ -1,0 +1,54 @@
+ slot_name |    lsn     
+-----------+------------
+ slot_lab2 | 0/220DB6D0
+(1 row)
+
+INSERT 0 1
+UPDATE 1
+DELETE 1
+    lsn     | xid |                                                                                                                                                                  data                                                                                                                                                                   
+------------+-----+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 0/220DB6D0 | 746 | BEGIN 746
+ 0/220DB738 | 746 | table public.orden_mantenimiento: INSERT: orden_id[integer]:5 sensor_id[text]:'S250' descripcion[text]:'Fuga de aire comprimido' estado[text]:'ABIERTA' tecnico[text]:'Pau' creada_en[timestamp with time zone]:'2026-12-15 20:51:06.522631+00' actualizada_en[timestamp with time zone]:'2026-12-15 20:51:06.522631+00'
+ 0/220DDB80 | 746 | COMMIT 746
+ 0/220DDB80 | 747 | BEGIN 747
+ 0/220DDB80 | 747 | table public.orden_mantenimiento: UPDATE: orden_id[integer]:1 sensor_id[text]:'S007' descripcion[text]:'Revisar rodamiento del motor principal' estado[text]:'CERRADA' tecnico[text]:'Ana' creada_en[timestamp with time zone]:'2026-12-15 20:50:50.179575+00' actualizada_en[timestamp with time zone]:'2026-12-15 20:51:06.525956+00'
+ 0/220DDC48 | 747 | COMMIT 747
+ 0/220DDC48 | 748 | BEGIN 748
+ 0/220DDC48 | 748 | table public.orden_mantenimiento: DELETE: orden_id[integer]:3
+ 0/220DDCB8 | 748 | COMMIT 748
+(9 rows)
+
+    lsn     | xid |                                                                                                                                                                  data                                                                                                                                                                   
+------------+-----+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 0/220DB6D0 | 746 | BEGIN 746
+ 0/220DB738 | 746 | table public.orden_mantenimiento: INSERT: orden_id[integer]:5 sensor_id[text]:'S250' descripcion[text]:'Fuga de aire comprimido' estado[text]:'ABIERTA' tecnico[text]:'Pau' creada_en[timestamp with time zone]:'2026-12-15 20:51:06.522631+00' actualizada_en[timestamp with time zone]:'2026-12-15 20:51:06.522631+00'
+ 0/220DDB80 | 746 | COMMIT 746
+ 0/220DDB80 | 747 | BEGIN 747
+ 0/220DDB80 | 747 | table public.orden_mantenimiento: UPDATE: orden_id[integer]:1 sensor_id[text]:'S007' descripcion[text]:'Revisar rodamiento del motor principal' estado[text]:'CERRADA' tecnico[text]:'Ana' creada_en[timestamp with time zone]:'2026-12-15 20:50:50.179575+00' actualizada_en[timestamp with time zone]:'2026-12-15 20:51:06.525956+00'
+ 0/220DDC48 | 747 | COMMIT 747
+ 0/220DDC48 | 748 | BEGIN 748
+ 0/220DDC48 | 748 | table public.orden_mantenimiento: DELETE: orden_id[integer]:3
+ 0/220DDCB8 | 748 | COMMIT 748
+(9 rows)
+
+ lsn | xid | data 
+-----+-----+------
+(0 rows)
+
+ALTER TABLE
+UPDATE 1
+                                                                                                                                                                                                                                                                                                                 data                                                                                                                                                                                                                                                                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ BEGIN 749
+ COMMIT 749
+ BEGIN 750
+ table public.orden_mantenimiento: UPDATE: old-key: orden_id[integer]:2 sensor_id[text]:'S120' descripcion[text]:'Calibrar sensor de presión' estado[text]:'ABIERTA' tecnico[text]:'Jordi' creada_en[timestamp with time zone]:'2026-12-15 20:50:50.179575+00' actualizada_en[timestamp with time zone]:'2026-12-15 20:50:50.179575+00' new-tuple: orden_id[integer]:2 sensor_id[text]:'S120' descripcion[text]:'Calibrar sensor de presión' estado[text]:'ABIERTA' tecnico[text]:'Laura' creada_en[timestamp with time zone]:'2026-12-15 20:50:50.179575+00' actualizada_en[timestamp with time zone]:'2026-12-15 20:50:50.179575+00'
+ COMMIT 750
+(5 rows)
+
+ pg_drop_replication_slot 
+--------------------------
+ 
+(1 row)
+

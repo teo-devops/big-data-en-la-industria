@@ -1,0 +1,60 @@
+
+▶ SELECT s.linea, t.turno, sum(f.n_alarmas) AS alarmas FROM fact_lecturas_hora f JOIN dim_sensor s USING (sensor…
+┌─────────┬─────────┬─────────┐
+│  linea  │  turno  │ alarmas │
+│ varchar │ varchar │ int128  │
+├─────────┼─────────┼─────────┤
+│ L2      │ tarde   │    9276 │
+│ L1      │ tarde   │     342 │
+│ L1      │ noche   │     122 │
+│ L1      │ mañana  │      82 │
+│ L5      │ tarde   │       6 │
+│ L5      │ mañana  │       5 │
+└─────────┴─────────┴─────────┘
+
+
+▶ SELECT s.sensor_id, s.linea, s.tipo, s.fabricante, s.firmware, sum(f.n_alarmas) AS alarmas FROM fact_lecturas_…
+┌───────────┬─────────┬─────────────┬────────────┬──────────┬─────────┐
+│ sensor_id │  linea  │    tipo     │ fabricante │ firmware │ alarmas │
+│  varchar  │ varchar │   varchar   │  varchar   │ varchar  │ int128  │
+├───────────┼─────────┼─────────────┼────────────┼──────────┼─────────┤
+│ S042      │ L1      │ temperatura │ Bosch      │ v2.3.1   │     535 │
+│ S152      │ L2      │ vibracion   │ Bosch      │ v2.3.1   │     266 │
+│ S172      │ L2      │ vibracion   │ Bosch      │ v2.3.1   │     259 │
+│ S109      │ L2      │ vibracion   │ Siemens    │ v2.3.1   │     255 │
+│ S197      │ L2      │ vibracion   │ Siemens    │ v1       │     246 │
+└───────────┴─────────┴─────────────┴────────────┴──────────┴─────────┘
+
+
+▶ SELECT t.hora, f.valor_medio, f.valor_max, f.n_alarmas FROM fact_lecturas_hora f JOIN dim_tiempo t USING (hora…
+┌───────┬─────────────┬───────────┬───────────┐
+│ hora  │ valor_medio │ valor_max │ n_alarmas │
+│ int64 │   double    │  double   │   int64   │
+├───────┼─────────────┼───────────┼───────────┤
+│     0 │      71.997 │    80.502 │         0 │
+│     1 │      73.591 │    84.696 │         0 │
+│     2 │      73.397 │    81.584 │         0 │
+│     3 │      75.341 │    81.481 │         0 │
+│     4 │       74.48 │    82.032 │         0 │
+│     5 │      76.221 │    85.639 │         1 │
+│     6 │      77.238 │    86.814 │         2 │
+│     7 │      77.482 │    84.318 │         0 │
+│     8 │      78.926 │    89.896 │         5 │
+│     9 │      79.659 │    90.212 │         9 │
+│    10 │      79.904 │    88.442 │         6 │
+│    11 │      81.531 │    93.055 │        17 │
+│    12 │       82.54 │    89.692 │        16 │
+│    13 │      83.758 │     92.88 │        25 │
+│    14 │      84.257 │    91.684 │        25 │
+│    15 │      85.786 │    93.717 │        36 │
+│    16 │      85.618 │    93.973 │        31 │
+│    17 │       86.45 │    97.922 │        37 │
+│    18 │      88.039 │    97.814 │        49 │
+│    19 │      88.648 │    95.338 │        50 │
+│    20 │      89.749 │   100.636 │        55 │
+│    21 │      89.824 │    97.823 │        54 │
+│    22 │      92.424 │   103.383 │        57 │
+│    23 │      92.646 │   104.042 │        60 │
+└───────┴─────────────┴───────────┴───────────┘
+  24 rows                           4 columns
+

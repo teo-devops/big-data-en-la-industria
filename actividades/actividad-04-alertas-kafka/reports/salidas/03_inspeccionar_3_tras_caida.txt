@@ -1,0 +1,32 @@
+
+======================================================================
+Estado del bus (modo kafka)
+======================================================================
+
+Topic «telemetria»: 120.613 mensajes
+   partición  offset final
+           0        23.648
+           1        24.837
+           2        19.776
+           3        22.927
+           4        29.425
+
+Topic «alertas»: 83 mensajes
+   partición  offset final
+           0            83
+
+Grupo «detector-alertas» sobre «telemetria»
+   partición  confirmado     final       lag
+           0      23.648    23.648         0
+           1      24.837    24.837         0
+           2      19.776    19.776         0
+           3      22.927    22.927         0
+           4      29.425    29.425         0
+
+Grupo «escritor-lago» sobre «telemetria»
+   partición  confirmado     final       lag
+           0       5.000    23.648    18.648
+           1       5.000    24.837    19.837
+           2           0    19.776    19.776
+           3           0    22.927    22.927
+           4           0    29.425    29.425

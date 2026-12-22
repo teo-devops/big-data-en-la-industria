@@ -12,11 +12,11 @@ sintéticos e informes de resultados.
 | N.º | Actividad | Temas | Estado |
 |---|---|---|---|
 | 01 | [Planta Demo con WhatsApp](actividades/actividad-01-planta-demo-whatsapp/) | Ingesta de datos no estructurados, regex, limpieza con pandas, calidad del dato, decisión basada en datos | ✅ Activa |
-| 02 | _Por publicar_ | — | ⏳ Pendiente |
-| 03 | _Por publicar_ | — | ⏳ Pendiente |
-| 04 | _Por publicar_ | — | ⏳ Pendiente |
+| 02 | [OLTP, NoSQL y CDC en tu laptop](actividades/actividad-02-oltp-nosql-cdc/) (Lab 2) | OLTP vs. OLAP, claves en DynamoDB, captura de cambios (CDC), Docker | 📝 Informe en borrador |
+| 03 | [Lakehouse de la Planta Norte](actividades/actividad-03-lakehouse-planta-norte/) (Lab 3) | Bronze/silver/gold, Parquet, particiones, modelo en estrella, DuckDB | 📝 Informe en borrador |
+| 04 | [Alertas en tiempo real con Kafka](actividades/actividad-04-alertas-kafka/) (Lab 4) | Kafka, ventanas y marca de agua, idempotencia, reproceso, orquestación, costes | 📝 Informe en borrador |
 
-Leyenda: ✅ activa · ⏳ pendiente · 🔒 cerrada (solo consulta)
+Leyenda: ✅ activa · 📝 ejecutada, falta revisar y entregar · ⏳ pendiente · 🔒 cerrada (solo consulta)
 
 ## Arquitectura del repositorio
 
@@ -30,6 +30,9 @@ big-data-en-la-industria/
 │   ├── datos-y-privacidad.md  ← qué datos se suben y cuáles no
 │   └── nueva-actividad.md     ← pasos para añadir una actividad
 ├── actividades/
+│   ├── actividad-02-oltp-nosql-cdc/          ← kit del Lab 2
+│   ├── actividad-03-lakehouse-planta-norte/  ← kit del Lab 3
+│   ├── actividad-04-alertas-kafka/           ← kit del Lab 4
 │   └── actividad-01-planta-demo-whatsapp/
 │       ├── README.md          ← portada de la actividad
 │       ├── pyproject.toml     ← dependencias de la actividad (uv.lock fija versiones)
@@ -40,6 +43,8 @@ big-data-en-la-industria/
 │       ├── data/              ← raw/ (no se sube) · sample/ · processed/ (no se sube)
 │       ├── reports/           ← resultados agregados
 │       └── tests/
+├── herramientas/
+│   └── informe.py             ← informe y PDF para los entregar.py
 └── plantillas/
     └── actividad/             ← esqueleto para crear actividad-NN-…
 ```

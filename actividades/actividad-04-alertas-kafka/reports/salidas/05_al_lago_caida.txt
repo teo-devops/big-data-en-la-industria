@@ -1,0 +1,10 @@
+
+======================================================================
+Escritor al lago (modo kafka) → /home/i2cat/MasterData/big-data-en-la-industria/actividades/actividad-04-alertas-kafka/lab3-local/lake/bronze/telemetria
+======================================================================
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=13/kafka_p0_0000000-0004999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=13/kafka_p1_0000000-0004999.jsonl  (5.000 lecturas) nuevo
+   ✎ bronze/telemetria/ingest_date=2026-12-03/hora=13/kafka_p2_0000000-0004999.jsonl  (5.000 lecturas) nuevo
+
+💥 Caída simulada después de escribir el fichero 3 y ANTES de confirmar el offset.
+   Vuelve a lanzar el script sin --fallar-tras y observa qué pasa.

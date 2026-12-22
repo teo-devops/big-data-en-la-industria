@@ -1,0 +1,19 @@
+
+======================================================================
+Silver → Gold: dimensiones, hechos y KPI
+======================================================================
+   ⏱  Construcción de la capa gold: 0.05 s
+   dim_sensor                500 filas       0,0 MB
+   dim_tiempo                 48 filas       0,0 MB
+   fact_lecturas_hora     24.000 filas       0,2 MB
+   kpi_linea_hora            720 filas       0,0 MB
+
+   Una fila de la tabla de hechos (grano: un sensor durante una hora):
+┌───────────┬────────────┬────────────┬─────────────┬───────────┬───────────┬───────────┐
+│ sensor_id │  hora_id   │ n_lecturas │ valor_medio │ valor_min │ valor_max │ n_alarmas │
+│  varchar  │   int64    │   int64    │   double    │  double   │  double   │   int64   │
+├───────────┼────────────┼────────────┼─────────────┼───────────┼───────────┼───────────┤
+│ S042      │ 2026120223 │         60 │      92.646 │     85.42 │   104.042 │        60 │
+└───────────┴────────────┴────────────┴─────────────┴───────────┴───────────┴───────────┘
+
+Siguiente paso: python scripts/06_catalogo.py

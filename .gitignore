@@ -43,6 +43,13 @@ Thumbs.db
 **/data/processed/*
 !**/data/processed/.gitkeep
 
+# Kits de laboratorio (actividades 02, 03 y 04): datos y lago que generan los scripts
+actividades/*/datos/*
+!actividades/*/datos/.gitkeep
+actividades/*/lake/
+# PDF de entrega: lleva los nombres de la pareja y se regenera
+actividades/*/reports/entrega-*.pdf
+
 # Exports de WhatsApp aunque se dejen fuera de data/raw/
 chat.txt
 chat.md

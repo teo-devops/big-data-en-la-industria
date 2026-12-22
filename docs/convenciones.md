@@ -32,6 +32,18 @@ actividades/actividad-NN-nombre-corto/
 | `reports/` | Tablas y figuras agregadas para el informe | Filas con nombres, teléfonos o textos de personas |
 | `docs/` | Markdown para personas | Código |
 
+### Actividades con kit del profesorado
+
+Las actividades 02 y 03 parten de un kit (`labN-local.zip`) cuyos scripts y guía
+dependen de sus propias rutas. Se conserva la estructura del kit sin modificar
+(`scripts/`, `sql/` o `consultas/`, `datos/`, `requirements.txt`…) en la raíz de
+la actividad, y se añaden `README.md`, `pyproject.toml`, `docs/` y `reports/`.
+No llevan `src/`, `notebooks/` ni `tests/`.
+
+La actividad 04 es la excepción: su kit busca el del Lab 3 en una carpeta vecina
+llamada `lab3-local`. Por eso va dentro de `lab4-local/`, y `entregar.py` crea al
+lado una copia de la actividad 03 que no se versiona.
+
 ## Nombres
 
 - Carpeta de actividad: `actividad-NN-nombre-corto` (dos dígitos, minúsculas,

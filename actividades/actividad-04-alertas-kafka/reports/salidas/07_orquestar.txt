@@ -1,0 +1,20 @@
+
+======================================================================
+Orquestador · DAG del pipeline batch del Lab 3
+======================================================================
+   comprobar_bronze  →  bronze_a_silver  →  silver_a_gold  →  catalogo  →  informe_dia
+
+   ✔  comprobar_bronze  intento 1 · 0.0 s · 25 ficheros del 2026-12-03 en bronze
+   ✔  bronze_a_silver  intento 1 · 0.8 s · lab3-local/scripts/04_bronze_a_silver.py terminó bien
+   ↻  silver_a_gold: intento 1 falló (fallo transitorio simulado (p. ej., se perdió la conexión)). Reintento en 2 s…
+   ✔  silver_a_gold  intento 2 · 0.1 s · lab3-local/scripts/05_silver_a_gold.py terminó bien
+   ✔  catalogo  intento 1 · 0.3 s · lab3-local/scripts/06_catalogo.py terminó bien
+      Alarmas del 2026-12-03 por línea y turno (capa gold):
+        L2  tarde    1.698 alarmas  de 17.990 lecturas
+        L1  tarde      134 alarmas  de 17.987 lecturas
+        L4  tarde        2 alarmas  de 17.992 lecturas
+        L1  mañana       1 alarmas  de 5.997 lecturas
+        L4  mañana       0 alarmas  de 5.999 lecturas
+   ✔  informe_dia  intento 1 · 0.0 s · 5 filas en el informe
+
+   Resultado del DAG: completado ✓

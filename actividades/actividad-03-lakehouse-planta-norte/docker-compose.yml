@@ -1,0 +1,12 @@
+# Alternativa a instalar Python en la laptop: un contenedor con Python 3.12 y DuckDB.
+# Uso (desde la carpeta lab3-local):
+#   docker compose build
+#   docker compose run --rm lab3 python scripts/00_comprobar_entorno.py
+services:
+  lab3:
+    build: .
+    image: lab3-lakehouse
+    container_name: lab3-lakehouse
+    working_dir: /lab
+    volumes:
+      - ./:/lab          # la carpeta del kit (y el lago de datos) se ven dentro como /lab

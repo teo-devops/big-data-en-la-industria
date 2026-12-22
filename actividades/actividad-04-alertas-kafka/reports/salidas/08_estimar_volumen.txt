@@ -1,0 +1,24 @@
+
+======================================================================
+Parámetros para AWS Pricing Calculator · Planta Norte real (500 lecturas/s)
+======================================================================
+   Tamaño medio medido de un mensaje ........ 142 bytes (muestra de 5.000)
+   Caudal .................................... 500 registros/s · 69,5 KB/s
+   Volumen ingerido .......................... 6,1 GB/día · 184 GB/mes
+   Registros al mes .......................... 1.296.000.000
+
+   Kinesis Data Streams
+     shards mínimos (1 MB/s o 1.000 reg/s) .. 1
+   Amazon Data Firehose → S3
+     GB ingeridos al mes ..................... 184
+   Amazon S3 (crece cada mes)
+     bronze JSON ............................. +184 GB/mes
+     silver Parquet (÷32, Lab 3) ............. +5,8 GB/mes
+   Amazon Athena (200 consultas/día sobre un día de datos)
+     si se consulta bronze ................... 36,87 TB escaneados/mes
+     si se consulta gold ..................... 0,0012 TB escaneados/mes
+   Amazon DynamoDB (si se guardara CADA lectura)
+     escrituras al mes ....................... 1.296.000.000
+
+   Introduce estos valores en https://calculator.aws (no necesita cuenta).
+   Guardado en resultados/parametros_finops.json

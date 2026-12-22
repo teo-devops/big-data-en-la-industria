@@ -1,0 +1,53 @@
+
+======================================================================
+Productor · 500 sensores · 40 min de planta a ×30 (modo kafka)
+======================================================================
+   Deja este terminal abierto. Las alertas aparecerán en el terminal del detector.
+
+   planta 13:50 ·        45 lecturas enviadas · 135 msg/s
+   planta 13:51 ·     3.043 lecturas enviadas · 1.304 msg/s
+   planta 13:52 ·     6.067 lecturas enviadas · 1.400 msg/s
+   planta 13:53 ·     9.059 lecturas enviadas · 1.430 msg/s
+   planta 13:54 ·    12.073 lecturas enviadas · 1.449 msg/s
+   planta 13:55 ·    15.086 lecturas enviadas · 1.460 msg/s
+   planta 13:56 ·    18.096 lecturas enviadas · 1.467 msg/s
+   planta 13:57 ·    21.132 lecturas enviadas · 1.474 msg/s
+   planta 13:58 ·    24.132 lecturas enviadas · 1.477 msg/s
+   planta 13:59 ·    27.170 lecturas enviadas · 1.482 msg/s
+   planta 14:00 ·    30.184 lecturas enviadas · 1.484 msg/s
+   planta 14:01 ·    33.179 lecturas enviadas · 1.486 msg/s
+   planta 14:02 ·    36.198 lecturas enviadas · 1.488 msg/s
+   planta 14:03 ·    39.235 lecturas enviadas · 1.490 msg/s
+   planta 14:04 ·    42.225 lecturas enviadas · 1.490 msg/s
+   planta 14:05 ·    45.248 lecturas enviadas · 1.492 msg/s
+   planta 14:06 ·    48.236 lecturas enviadas · 1.492 msg/s
+   planta 14:07 ·    51.272 lecturas enviadas · 1.493 msg/s
+   planta 14:08 ·    54.270 lecturas enviadas · 1.494 msg/s
+   planta 14:09 ·    57.312 lecturas enviadas · 1.495 msg/s
+   planta 14:10 ·    60.322 lecturas enviadas · 1.496 msg/s
+   planta 14:11 ·    63.336 lecturas enviadas · 1.496 msg/s
+   planta 14:12 ·    66.356 lecturas enviadas · 1.497 msg/s
+   planta 14:13 ·    69.362 lecturas enviadas · 1.497 msg/s
+   planta 14:14 ·    72.382 lecturas enviadas · 1.498 msg/s
+   planta 14:15 ·    75.409 lecturas enviadas · 1.498 msg/s
+   planta 14:16 ·    78.407 lecturas enviadas · 1.498 msg/s
+   planta 14:17 ·    81.420 lecturas enviadas · 1.499 msg/s
+   planta 14:18 ·    84.440 lecturas enviadas · 1.499 msg/s
+   planta 14:19 ·    87.453 lecturas enviadas · 1.499 msg/s
+   planta 14:20 ·    90.473 lecturas enviadas · 1.500 msg/s
+   planta 14:21 ·    93.488 lecturas enviadas · 1.500 msg/s
+   planta 14:22 ·    96.497 lecturas enviadas · 1.500 msg/s
+   planta 14:23 ·    99.512 lecturas enviadas · 1.500 msg/s
+   planta 14:24 ·   102.536 lecturas enviadas · 1.501 msg/s
+   planta 14:25 ·   105.559 lecturas enviadas · 1.501 msg/s
+   planta 14:26 ·   108.562 lecturas enviadas · 1.501 msg/s
+   planta 14:27 ·   111.571 lecturas enviadas · 1.501 msg/s
+   planta 14:28 ·   114.597 lecturas enviadas · 1.501 msg/s
+   planta 14:29 ·   117.619 lecturas enviadas · 1.502 msg/s
+   planta 14:30 ·   120.613 lecturas enviadas · 1.501 msg/s
+
+   Lecturas enviadas .......... 120.613
+   Duplicadas (reenvíos) ...... 613
+   Llegaron tarde ............. 2.343
+   Con código de error ........ 60
+   Tiempo real ................ 80 s (1.501 msg/s)

@@ -1,0 +1,27 @@
+
+======================================================================
+MapReduce · importe total por país con 10 «máquinas»
+======================================================================
+   ⏱  MapReduce SIN combiner: 0.54 s
+   ⏱  MapReduce CON combiner: 0.18 s
+
+Pares enviados por la red en el shuffle:
+   sin combiner:  1.000.000
+   con combiner:        800   (1.250× menos)
+
+Reparto de países entre reducers (shuffle):
+   reducer 0: Alemania, España, Francia, Perú
+   reducer 1: Italia, México, Portugal
+   reducer 2: Chile
+
+Resultado (importe total por país):
+   España       31.878.825,61 €
+   Portugal     31.695.485,58 €
+   México       31.512.819,02 €
+   Alemania     31.510.932,17 €
+   Perú         31.498.386,85 €
+   Chile        31.428.391,99 €
+   Francia      31.417.746,27 €
+   Italia       31.395.557,93 €
+
+¿Mismo resultado con y sin combiner? Sí ✓

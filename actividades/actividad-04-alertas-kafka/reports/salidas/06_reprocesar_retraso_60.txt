@@ -1,0 +1,17 @@
+
+======================================================================
+Reproceso desde el principio del log · grupo nuevo «reproceso-1797935280» (modo kafka)
+======================================================================
+   ventana 60 s · retraso permitido 60 s · leyendo…
+
+   regla   línea tipo         en directo  reproceso
+   linea   L2    vibracion            30         30
+   sensor  L1    temperatura          22         22
+   sensor  L2    vibracion            31         29
+
+   Lecturas: 120.613 en directo · 120.613 en el reproceso
+   Tardías:  554 en directo · 0 en el reproceso
+
+   ¿Mismo resultado? No: hay diferencias
+   Has cambiado la regla. Compara las alertas y las tardías: es el efecto de la nueva
+   ventana o marca de agua, calculado sin pedir ni un dato nuevo a los sensores.

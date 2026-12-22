@@ -1,0 +1,118 @@
+Timing is on.
+TRUNCATE TABLE
+Time: 6.600 ms
+INSERT 0 5000000
+Time: 2181.830 ms (00:02.182)
+ANALYZE
+Time: 109.734 ms
+ tamano_tabla 
+--------------
+ 249 MB
+(1 row)
+
+Time: 0.302 ms
+ orden_id 
+----------
+        4
+(1 row)
+
+INSERT 0 1
+Time: 1.305 ms
+                                                                     QUERY PLAN                                                                      
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ Update on orden_mantenimiento  (cost=0.15..8.17 rows=0 width=0) (actual time=0.019..0.019 rows=0 loops=1)
+   ->  Index Scan using orden_mantenimiento_pkey on orden_mantenimiento  (cost=0.15..8.17 rows=1 width=46) (actual time=0.002..0.002 rows=1 loops=1)
+         Index Cond: (orden_id = 1)
+ Planning Time: 0.028 ms
+ Execution Time: 0.054 ms
+(5 rows)
+
+Time: 1.064 ms
+                                                               QUERY PLAN                                                               
+----------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=58910.42..58910.54 rows=1 width=21) (actual time=65.862..69.208 rows=1 loops=1)
+   ->  Gather Merge  (cost=58910.42..59879.99 rows=8310 width=21) (actual time=65.861..69.206 rows=1 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         ->  Sort  (cost=57910.40..57920.79 rows=4155 width=21) (actual time=56.636..56.636 rows=1 loops=3)
+               Sort Key: ts DESC
+               Sort Method: top-N heapsort  Memory: 25kB
+               Worker 0:  Sort Method: top-N heapsort  Memory: 25kB
+               Worker 1:  Sort Method: top-N heapsort  Memory: 25kB
+               ->  Parallel Seq Scan on lectura  (cost=0.00..57889.62 rows=4155 width=21) (actual time=0.019..56.419 rows=3333 loops=3)
+                     Filter: (sensor_id = 'S042'::text)
+                     Rows Removed by Filter: 1663333
+ Planning Time: 0.056 ms
+ Execution Time: 69.222 ms
+(14 rows)
+
+Time: 69.590 ms
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate  (cost=458000.26..1037903.39 rows=1993600 width=144) (actual time=1402.907..1749.539 rows=45 loops=1)
+   Group Key: se.linea_id, se.tipo, (date_trunc('hour'::text, l.ts))
+   ->  Gather Merge  (cost=458000.26..934313.47 rows=3583328 width=120) (actual time=1393.374..1749.395 rows=135 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         ->  Partial GroupAggregate  (cost=457000.24..519708.48 rows=1791664 width=120) (actual time=994.611..1370.841 rows=45 loops=3)
+               Group Key: se.linea_id, se.tipo, (date_trunc('hour'::text, l.ts))
+               ->  Sort  (cost=457000.24..461479.40 rows=1791664 width=112) (actual time=983.668..1172.244 rows=1666667 loops=3)
+                     Sort Key: se.linea_id, se.tipo, (date_trunc('hour'::text, l.ts))
+                     Sort Method: external merge  Disk: 79224kB
+                     Worker 0:  Sort Method: external merge  Disk: 78328kB
+                     Worker 1:  Sort Method: external merge  Disk: 79056kB
+                     ->  Hash Join  (cost=19.68..62695.23 rows=1791664 width=112) (actual time=120.091..411.178 rows=1666667 loops=3)
+                           Hash Cond: (l.sensor_id = se.sensor_id)
+                           ->  Parallel Seq Scan on lectura l  (cost=0.00..52681.30 rows=2083330 width=21) (actual time=0.005..57.776 rows=1666667 loops=3)
+                           ->  Hash  (cost=14.30..14.30 rows=430 width=128) (actual time=120.064..120.064 rows=500 loops=3)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 36kB
+                                 ->  Seq Scan on sensor se  (cost=0.00..14.30 rows=430 width=128) (actual time=119.982..120.010 rows=500 loops=3)
+ Planning Time: 0.095 ms
+ JIT:
+   Functions: 51
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 1.970 ms, Inlining 107.482 ms, Optimization 149.448 ms, Emission 103.059 ms, Total 361.959 ms
+ Execution Time: 1753.368 ms
+(24 rows)
+
+Time: 1754.066 ms (00:01.754)
+CREATE INDEX
+Time: 2599.948 ms (00:02.600)
+ANALYZE
+Time: 70.298 ms
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..3.92 rows=1 width=21) (actual time=0.016..0.016 rows=1 loops=1)
+   ->  Index Scan using idx_lectura_sensor_ts on lectura  (cost=0.43..34777.75 rows=9958 width=21) (actual time=0.015..0.016 rows=1 loops=1)
+         Index Cond: (sensor_id = 'S042'::text)
+ Planning Time: 0.082 ms
+ Execution Time: 0.022 ms
+(5 rows)
+
+Time: 0.304 ms
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=671571.64..810616.15 rows=1991000 width=80) (actual time=1286.153..1286.203 rows=45 loops=1)
+   Group Key: se.linea_id, se.tipo, date_trunc('hour'::text, l.ts)
+   Planned Partitions: 128  Batches: 1  Memory Usage: 793kB
+   ->  Hash Join  (cost=19.68..105853.81 rows=4299993 width=80) (actual time=54.386..792.758 rows=5000000 loops=1)
+         Hash Cond: (l.sensor_id = se.sensor_id)
+         ->  Seq Scan on lectura l  (cost=0.00..81847.92 rows=4999992 width=21) (actual time=0.004..146.076 rows=5000000 loops=1)
+         ->  Hash  (cost=14.30..14.30 rows=430 width=96) (actual time=54.374..54.375 rows=500 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 33kB
+               ->  Seq Scan on sensor se  (cost=0.00..14.30 rows=430 width=96) (actual time=54.310..54.330 rows=500 loops=1)
+ Planning Time: 0.071 ms
+ JIT:
+   Functions: 15
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 0.379 ms, Inlining 7.225 ms, Optimization 28.759 ms, Emission 18.335 ms, Total 54.698 ms
+ Execution Time: 1286.639 ms
+(15 rows)
+
+Time: 1287.038 ms (00:01.287)
+ tamano_indice 
+---------------
+ 150 MB
+(1 row)
+
+Time: 0.281 ms

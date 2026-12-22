@@ -1,0 +1,37 @@
+
+======================================================================
+Bronze → Silver: normalizar, apartar, deduplicar y escribir Parquet
+======================================================================
+   ⏱  Transformación completa: 0.77 s
+
+   Lecturas leídas de bronze .... 1.447.055
+   Apartadas en cuarentena ...... 1.189
+   Duplicados eliminados ........ 7.061
+   Lecturas válidas en silver ... 1.438.805
+
+   Cuarentena por motivo:
+┌──────────────────────┬───────┐
+│        motivo        │ filas │
+│       varchar        │ int64 │
+├──────────────────────┼───────┤
+│ valor vacío          │   597 │
+│ código de error -999 │   592 │
+└──────────────────────┴───────┘
+
+   Tamaño bronze (JSON) ......... 236,4 MB en 48 ficheros
+   Tamaño silver (Parquet) ...... 7,3 MB en 10 ficheros
+   Reducción .................... 32.5×
+
+   Particiones creadas (fecha / línea):
+      telemetria/fecha=2026-12-01/linea=L1
+      telemetria/fecha=2026-12-01/linea=L2
+      telemetria/fecha=2026-12-01/linea=L3
+      telemetria/fecha=2026-12-01/linea=L4
+      telemetria/fecha=2026-12-01/linea=L5
+      telemetria/fecha=2026-12-02/linea=L1
+      telemetria/fecha=2026-12-02/linea=L2
+      telemetria/fecha=2026-12-02/linea=L3
+      telemetria/fecha=2026-12-02/linea=L4
+      telemetria/fecha=2026-12-02/linea=L5
+
+Siguiente paso: python scripts/05_silver_a_gold.py

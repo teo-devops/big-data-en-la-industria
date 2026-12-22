@@ -1,0 +1,9 @@
+# Broker Apache Kafka de un solo nodo (modo KRaft, sin ZooKeeper).
+# Arrancar:  docker compose up -d      Parar:  docker compose down
+# Es la misma imagen que se pidió descargar al cerrar la sesión 4.
+services:
+  kafka:
+    image: apache/kafka:3.8.0
+    container_name: kafka-planta
+    ports:
+      - "9092:9092"     # los scripts de Python se conectan a localhost:9092

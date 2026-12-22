@@ -1,0 +1,22 @@
+
+======================================================================
+Estado del bus (modo kafka)
+======================================================================
+
+Topic «telemetria»: 0 mensajes
+   partición  offset final
+           0             0
+           1             0
+           2             0
+           3             0
+           4             0
+
+Topic «alertas»: 0 mensajes
+   partición  offset final
+           0             0
+
+Grupo «detector-alertas» sobre «telemetria»
+   todavía no ha confirmado ningún offset
+
+Grupo «escritor-lago» sobre «telemetria»
+   todavía no ha confirmado ningún offset

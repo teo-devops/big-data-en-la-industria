@@ -1,0 +1,4 @@
+1) INSERT: llega una lectura nueva
+2) MODIFY: la lectura se corrige y pasa a alarma
+3) REMOVE: se purga la lectura
+✓ Hecho. Mira la terminal del consumidor.
