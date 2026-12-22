@@ -28,6 +28,18 @@ Ruta elegida (reto / caso propio): reto
 ![Esquema y particiones de telemetria](capturas/04_telemetria_particiones.png)
 
 ### Reflexión 1 · Qué guarda el catálogo
+<!-- BORRADOR: revísalo y pásalo a tus palabras antes de entregar -->
+
+El catálogo guarda **metadatos**: el nombre de cada tabla, sus columnas y tipos, el formato, la ruta en S3 y la lista de particiones. Los datos siguen en S3. Athena consulta el catálogo para saber qué ficheros leer y cómo interpretarlos.
+
+Si alguien subiera un Parquet con otro esquema y nadie relanzara el crawler, Athena seguiría usando el esquema antiguo:
+
+- **Columna nueva:** no se vería, aunque estuviera en el fichero.
+- **Columna renombrada o eliminada:** saldría vacía (`NULL`) en esas filas, sin ningún error. Es el caso más peligroso, porque las medias y los recuentos cambian en silencio.
+- **Tipo incompatible:** la consulta fallaría al leer ese fichero.
+- **Partición nueva** (otra fecha o línea): sus datos no aparecerían hasta registrarla.
+
+Lo evitaría validando el esquema antes de escribir en silver y relanzando el crawler después de cada carga.
 
 ## 3. Consultas en Athena
 
@@ -51,6 +63,19 @@ Ruta elegida (reto / caso propio): reto
 ![Consulta C sobre gold](capturas/07_athena_gold.png)
 
 ### Reflexión 2 · Coste mensual por capa
+<!-- BORRADOR: revísalo y pásalo a tus palabras antes de entregar -->
+
+Son 200 consultas al día durante 30 días: 6.000 al mes. Athena cobra 5 USD/TB, con un mínimo de 10 MB por consulta. Coste mensual = MB cobrados × 6.000 ÷ 1.000.000 × 5.
+
+| Consulta | MB escaneados | MB cobrados | Coste al mes (USD) |
+|---|---|---|---|
+| A · Bronze | | | |
+| B · Silver | | | |
+| C · Gold | | | |
+
+Para el cuadro de mando consultaría **gold**. Ya tiene la media y las alarmas por línea y hora, así que responde sin recalcular nada y todos ven las mismas cifras.
+
+Con tan pocos datos, silver y gold cuestan lo mismo, porque ambas quedan por debajo del mínimo de 10 MB. La diferencia aparece al crecer: bronze se lee entero en cada consulta y su coste aumenta con el histórico, mientras que silver solo lee la partición del día y la línea. Bronze lo dejaría para reprocesar.
 
 ## 4. Streaming gestionado
 
@@ -65,6 +90,13 @@ Ruta elegida (reto / caso propio): reto
 ![Recuento del streaming en Athena](capturas/09_stream_athena.png)
 
 ### Reflexión 3 · Reenvíos y duplicados
+<!-- BORRADOR: revísalo y pásalo a tus palabras antes de entregar -->
+
+Las lecturas reenviadas **quedarían duplicadas en bronze**. En el Lab 4, repetir un bloque sobrescribía el mismo fichero. Firehose crea un fichero nuevo en cada entrega, y ni Kinesis ni Firehose comprueban si una lectura ya había llegado. Los recuentos y las alarmas saldrían inflados.
+
+Las eliminaría **al pasar de bronze a silver**, dejando una sola fila por `sensor_id` y `ts`, como en el Lab 3, donde se quitaron 7.061. Bronze conservaría todo lo recibido, para poder auditar y reprocesar. No lo haría en Firehose: solo ve el bloque que está entregando y no sabe qué se entregó antes.
+
+El detector de alertas también tiene que descartar repetidas dentro de cada ventana, porque no puede esperar a silver.
 
 ## 5. Coste y limpieza
 
@@ -77,6 +109,15 @@ Ruta elegida (reto / caso propio): reto
 ![Kinesis y Firehose sin recursos](capturas/10_limpieza.png)
 
 ### Reflexión 4 · Un shard olvidado
+<!-- BORRADOR: revísalo y pásalo a tus palabras antes de entregar -->
+
+Un shard aprovisionado cuesta 0,015 USD por hora en `us-east-1`, reciba datos o no: 0,015 × 730 horas ≈ **11 USD al mes**. Firehose, en cambio, cobra por los datos que procesa, así que parado no cuesta nada.
+
+- **AWS Budgets** me habría avisado por correo al pasar de un importe. Tendría que ser bajo, por ejemplo 5 USD: con uno de 50 no habría saltado. Además, los datos de gasto llegan con horas de retraso.
+- **Una alarma de CloudWatch** sobre los registros recibidos avisaría antes: si el stream pasa una hora sin recibir nada, está encendido para nada.
+- **Las etiquetas** no avisan, pero permiten saber de qué proyecto y de quién es el gasto.
+
+Lo mejor es no depender del aviso y que la limpieza forme parte del trabajo.
 
 ## 6. Ruta reto
 

@@ -1,0 +1,3 @@
+# Copia este fichero como terraform.tfvars y pon tus valores. No se versiona.
+bucket      = "planta-norte-<iniciales>-<numero>"
+propietario = "<nombre>"

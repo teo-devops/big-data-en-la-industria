@@ -21,6 +21,7 @@ lanzan las mismas preguntas, se mide lo que se paga y se deja la cuenta limpia.
 | [Guía oficial (PDF)](docs/guia-lab5.pdf) | Instrucciones paso a paso y solución de problemas |
 | [Enunciado](docs/enunciado.md) | Resumen de tareas, preguntas, rutas y evaluación |
 | [Análisis](docs/analisis.md) | Resultados esperados, coste y problemas del kit |
+| [Automatización](docs/automatizacion.md) | El laboratorio completo con Terraform y Python |
 | [Ruta reto](docs/ruta-reto.md) | Los tres retos paso a paso, con lo que debe salir |
 | [Informe](reports/informe.md) | Plantilla de la entrega |
 | [README del kit](docs/readme-kit.md) | El original de `../../zip/lab5-aws.zip` |
@@ -31,6 +32,8 @@ lanzan las mismas preguntas, se mide lo que se paga y se deja la cuenta limpia.
 actividad-05-planta-norte-aws/
 ├── scripts/         ← kit: comprobar, subir el lago, productor y limpieza
 ├── athena/          ← consultas para el editor de Athena: 01 a 04 del kit, 05 propia (reto)
+├── terraform/       ← infraestructura: bucket, catálogo, crawlers, Kinesis y Firehose
+├── consola_aws.py   ← lanza crawlers y consultas desde la terminal, y mide
 ├── entregar.py      ← comprueba las capturas y crea el PDF (no toca AWS)
 ├── docs/            ← guía, enunciado, análisis y README del kit
 ├── reports/         ← informe y capturas
@@ -51,6 +54,9 @@ No uses el lago de `recurso-lab3`: incluye el 3 de diciembre y los recuentos no 
    `[default]`. Caducan a las 4 horas. **Nunca las guardes en este repositorio.**
 
 ## Recorrido
+
+Este es el recorrido a mano, como en la guía. Para hacerlo con Terraform, sigue
+[automatización](docs/automatizacion.md); no mezcles los dos.
 
 Los comandos se lanzan desde esta carpeta. Región: `us-east-1`.
 

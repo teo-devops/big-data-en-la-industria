@@ -1,2 +1,7 @@
 # Nombre del bucket que guarda 01_subir_lago.py
 .bucket
+# Terraform: el estado lleva el número de cuenta de AWS
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/terraform.tfvars
