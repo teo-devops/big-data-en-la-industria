@@ -18,7 +18,7 @@ from pathlib import Path
 NAVEGADORES = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]
 
 ESTILO_PDF = """
-@page { size: A4; margin: 18mm 16mm; }
+@page { size: A4; margin: 15mm 16mm; }
 body { font: 10pt/1.45 sans-serif; color: #1a1a1a; }
 h1 { font-size: 18pt; } h2 { font-size: 13.5pt; margin-top: 1.6em; } h3 { font-size: 11.5pt; }
 h1, h2, h3 { break-after: avoid; }
