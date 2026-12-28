@@ -20,7 +20,6 @@ Fecha: 28/12/2026
 <!-- /auto:tiempos -->
 
 ## 2. Hoja de diseño (Parte 3.1)
-<!-- BORRADOR (coincide con el diseño de referencia del kit; cambiadlo si en clase propusisteis otro): revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
 | Elemento | Propuesta | Patrón que resuelve |
 |---|---|---|
@@ -51,7 +50,6 @@ Por encima de 1 Hz, la fecha de la SK debe llevar milisegundos. Con precisión d
 En la prueba, P1, P2 y P3 examinaron solo lo que devolvieron (5, 11 y 24 ítems). P3 con `Scan` examinó 20.000 ítems para devolver los mismos 24.
 
 ## 3. Equivalencias con AWS (Parte 5)
-<!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
 | En la laptop | En AWS | ¿Qué cambia en producción? |
 |---|---|---|

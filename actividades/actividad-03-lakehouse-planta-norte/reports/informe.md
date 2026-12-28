@@ -36,7 +36,6 @@ Ruta elegida (base / reto / caso propio): base
 ## 3. Reflexiones
 
 ### Reflexión 1 · Bronze
-<!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
 La carga habría fallado o, peor, habría entrado mal. La tabla `lectura` del Lab 2 tiene un esquema fijo (`sensor_id`, `ts`, `valor`, los tres obligatorios) y bronze no lo cumple:
 
@@ -48,14 +47,12 @@ La carga habría fallado o, peor, habría entrado mal. La tabla `lectura` del La
 En el lago se guarda primero el JSON tal como llega y el esquema se aplica al leer (*schema-on-read*). Si mañana cambia una regla, se reprocesa desde bronze.
 
 ### Reflexión 2 · Silver y cuarentena
-<!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
 Las 6 filas de más son **reenvíos de lecturas erróneas**. El generador cuenta 1.183 errores originales, pero la cuarentena se separa antes de eliminar duplicados y conserva también las copias. Lo he comprobado: hay 1.189 filas y solo 1.183 combinaciones distintas de sensor y fecha. Por eso silver elimina 7.061 duplicados y no 7.067: los otros 6 están en cuarentena. La suma cuadra: 1.447.055 = 1.189 + 7.061 + 1.438.805.
 
 Los errores se apartan en lugar de borrarse por tres motivos: se puede auditar cuántos hay y por qué (597 vacíos y 592 con -999), un sensor que falla a menudo es una pista de avería, y si la regla estaba mal se pueden recuperar.
 
 ### Reflexión 3 · Recomendación al jefe de planta
-<!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
 > **Asunto: revisar la línea L2 por la tarde y el sensor S042**
 >
@@ -68,7 +65,6 @@ Los errores se apartan en lugar de borrarse por tres motivos: se puede auditar c
 > Son solo dos días de datos: muestran dónde y cuándo, pero no la causa.
 
 ### Reflexión 4 · Medidas y coste
-<!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
 **(a)** Las diferencias son de 0,01 °C y tienen causas distintas:
 
@@ -84,7 +80,6 @@ Los errores se apartan en lugar de borrarse por tres motivos: se puede auditar c
 En mi prueba, la misma pregunta leyó 48 ficheros y tardó 0,217 s en bronze, frente a 1 fichero y 0,005 s en silver y 0,002 s en gold.
 
 ## 4. Equivalencias con AWS
-<!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
 | En la laptop | En AWS | ¿Qué cambia en producción? |
 |---|---|---|

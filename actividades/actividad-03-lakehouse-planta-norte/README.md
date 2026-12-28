@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | 📝 Ejecutada; informe en borrador, pendiente de revisar y entregar |
+| **Estado** | ✅ Ejecutada; informe revisado |
 | **Modalidad** | Por parejas; ticket de salida individual |
 | **Herramientas** | Python, DuckDB, Parquet |
 | **Entregable** | Un PDF por pareja: tabla de resultados, capturas de los scripts 04 y 07, y las 4 reflexiones |
@@ -17,7 +17,7 @@ si algún sensor se degrada. DuckDB hace de Amazon Athena y `lake/`, de Amazon S
 |---|---|
 | Guía oficial (PDF, en el campus) | Instrucciones completas, valores de referencia y solución de problemas |
 | [Enunciado](docs/enunciado.md) | Resumen de tareas, preguntas, rutas y evaluación |
-| [Informe](reports/informe.md) | Resultados y borrador de las respuestas |
+| [Informe](reports/informe.md) | Resultados y respuestas |
 | [README del kit](docs/readme-kit.md) | El original de `../../zip/lab3-local.zip` |
 
 ## Estructura

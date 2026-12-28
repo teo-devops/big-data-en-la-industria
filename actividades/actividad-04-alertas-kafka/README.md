@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | 📝 Ejecutada; informe en borrador, pendiente de revisar y entregar |
+| **Estado** | ✅ Ejecutada; informe revisado |
 | **Entrega** | Sábado 26/12/2026 antes de las 22:00, junto con el hito H4 |
 | **Modalidad** | Por parejas o individual; ticket de salida individual |
 | **Herramientas** | Docker, Apache Kafka 3.8, Python (`kafka-python`, DuckDB) |
@@ -17,7 +17,7 @@ lecturas en el lago del Lab 3 sin perder ni duplicar datos aunque se caiga.
 | Documento | Contenido |
 |---|---|
 | Guía oficial (PDF, en el campus) | Instrucciones, valores de referencia, retos y evaluación |
-| [Informe](reports/informe.md) | Resultados y borrador de las respuestas |
+| [Informe](reports/informe.md) | Resultados y respuestas |
 | [README del kit](lab4-local/README.md) | El original de `../../zip/lab4-local.zip` |
 
 ## Entrega automática

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | 📝 Ejecutada; informe en borrador, pendiente de revisar y entregar |
+| **Estado** | ✅ Ejecutada; informe revisado |
 | **Modalidad** | Por parejas; ticket de salida individual |
 | **Herramientas** | Docker, PostgreSQL 16, DynamoDB Local, Python (`boto3`) |
 | **Entregable** | Un PDF por pareja: hoja de diseño (3.1), tabla de tiempos (Parte 2) y tabla de equivalencias (Parte 5) |
@@ -17,7 +17,7 @@ partir de sus patrones de acceso y se capturan cambios (CDC) en ambos motores.
 |---|---|
 | Guía oficial (PDF, en el campus) | Instrucciones completas, valores de referencia y solución de problemas |
 | [Enunciado](docs/enunciado.md) | Resumen de tareas, preguntas y entregable |
-| [Informe](reports/informe.md) | Resultados y borrador de las respuestas |
+| [Informe](reports/informe.md) | Resultados y respuestas |
 | [README del kit](docs/readme-kit.md) | El original de `../../zip/lab2-local.zip` |
 
 ## Estructura

@@ -12,12 +12,12 @@ sintéticos e informes de resultados.
 | N.º | Actividad | Temas | Estado |
 |---|---|---|---|
 | 01 | [Planta Demo con WhatsApp](actividades/actividad-01-planta-demo-whatsapp/) | Ingesta de datos no estructurados, regex, limpieza con pandas, calidad del dato, decisión basada en datos | ✅ Activa |
-| 02 | [OLTP, NoSQL y CDC en tu laptop](actividades/actividad-02-oltp-nosql-cdc/) (Lab 2) | OLTP vs. OLAP, claves en DynamoDB, captura de cambios (CDC), Docker | 📝 Informe en borrador |
-| 03 | [Lakehouse de la Planta Norte](actividades/actividad-03-lakehouse-planta-norte/) (Lab 3) | Bronze/silver/gold, Parquet, particiones, modelo en estrella, DuckDB | 📝 Informe en borrador |
-| 04 | [Alertas en tiempo real con Kafka](actividades/actividad-04-alertas-kafka/) (Lab 4) | Kafka, ventanas y marca de agua, idempotencia, reproceso, orquestación, costes | 📝 Informe en borrador |
+| 02 | [OLTP, NoSQL y CDC en tu laptop](actividades/actividad-02-oltp-nosql-cdc/) (Lab 2) | OLTP vs. OLAP, claves en DynamoDB, captura de cambios (CDC), Docker | ✅ Informe revisado |
+| 03 | [Lakehouse de la Planta Norte](actividades/actividad-03-lakehouse-planta-norte/) (Lab 3) | Bronze/silver/gold, Parquet, particiones, modelo en estrella, DuckDB | ✅ Informe revisado |
+| 04 | [Alertas en tiempo real con Kafka](actividades/actividad-04-alertas-kafka/) (Lab 4) | Kafka, ventanas y marca de agua, idempotencia, reproceso, orquestación, costes | ✅ Informe revisado |
 | 05 | [La Planta Norte en AWS](actividades/actividad-05-planta-norte-aws/) (Lab 5) | S3, Glue, Athena, Kinesis, Firehose, coste real y limpieza | ⏳ Preparada, falta ejecutarla |
 
-Leyenda: ✅ activa · 📝 ejecutada, falta revisar y entregar · ⏳ pendiente · 🔒 cerrada (solo consulta)
+Leyenda: ✅ activa o con informe revisado · 📝 ejecutada, falta revisar · ⏳ pendiente · 🔒 cerrada (solo consulta)
 
 ## Arquitectura del repositorio
 

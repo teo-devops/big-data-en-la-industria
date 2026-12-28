@@ -34,14 +34,12 @@ Ruta elegida (base / reto / caso propio): base y caso propio (Planta Norte)
 ## 3. Reflexiones
 
 ### Topics, particiones y lag
-<!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
 El topic `telemetria` guarda 120.613 lecturas en 5 particiones, con offsets finales 23.648, 24.837, 19.776, 22.927 y 29.425. No son iguales porque la partición se elige con el hash del `sensor_id`: cada sensor va siempre a la misma, lo que conserva su orden, pero a unas les tocan más sensores que a otras.
 
 El lag es lo que le falta por leer a un grupo. Tras el directo, `detector-alertas` tenía lag 0. En cambio, después de la caída, `escritor-lago` seguía en el offset 0 de la partición 2, con lag 19.776, aunque ya había escrito su primer fichero. Cada grupo avanza por su cuenta sobre el mismo log.
 
 ### Reflexión 1 · Tardías y duplicadas
-<!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
 **Tardías.** Llegar con retraso no es lo mismo que llegar tarde a la ventana. Los retrasos van de 5 a 60 s, y cada ventana de un minuto se mantiene abierta hasta que la marca de agua, que va 20 s por detrás, supera su final. La mayoría de las 2.343 lecturas retrasadas llegó con su parte aún abierto y se contó con normalidad. Solo 554 llegaron con el parte ya cerrado.
 
@@ -50,7 +48,6 @@ El lag es lo que le falta por leer a un grupo. Tras el directo, `detector-alerta
 La suma cuadra: 119.388 + 610 + 554 + 61 = 120.613.
 
 ### Reflexión 2 · Caída e idempotencia
-<!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
 El escritor se cayó tras escribir el tercer fichero (partición 2, offsets 0 a 4.999) y antes de confirmar el offset. Al relanzarlo, volvió a leer ese bloque y sobrescribió el mismo fichero. Resultado: 25 ficheros, 1 sobrescrito y ningún duplicado.
 
@@ -61,7 +58,6 @@ El escritor se cayó tras escribir el tercer fichero (partición 2, offsets 0 a 
 Confirmar después y escribir de forma idempotente da, en la práctica, el efecto de *exactamente una vez* en el lago.
 
 ### Reflexión 3 · Qué regla elegir
-<!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
 | Regla | Tardías | Alertas (línea L2 · sensor L1 · sensor L2 · línea L1) | Primer aviso de L2 (hora de planta) |
 |---|---|---|---|
@@ -75,7 +71,6 @@ Me quedaría con **ventanas de 60 s y 20 s de retraso**. No esperar nada solo ad
 **La alerta de línea en L1 es engañosa.** La regla salta con 10 o más alarmas del mismo tipo en la ventana. S042 envía una lectura cada 10 s: como mucho 6 por minuto, pero hasta 30 en 5 minutos. Él solo supera el límite y parece que falla toda la línea. Si se alarga la ventana, hay que subir también ese umbral o exigir varios sensores distintos.
 
 ### Reflexión 4 · Reintentos del orquestador
-<!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
 En mi ejecución `silver_a_gold` falló una vez, se reintentó a los 2 s y el DAG terminó bien. No pasó nada porque cada tarea **reescribe** su salida completa.
 
@@ -84,7 +79,6 @@ Si `bronze_a_silver` **añadiera** filas, un reintento después de haber escrito
 Por eso las tareas de un DAG deben ser idempotentes: el orquestador no sabe si la tarea falló antes o después de escribir, así que repetirla tiene que dejar el mismo resultado que ejecutarla una vez.
 
 ## 4. Coste mensual estimado (bloque 2)
-<!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
 Región de Irlanda (`eu-west-1`), en dólares y sin impuestos. Precios de las listas públicas de AWS de diciembre de 2026, con 730 horas al mes.
 
@@ -113,7 +107,6 @@ Región de Irlanda (`eu-west-1`), en dólares y sin impuestos. Precios de las li
 
 ## 6. Ruta caso propio: borrador del H4
 <!-- opcional -->
-<!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
 Mi caso es la Planta Norte: 5 líneas y 500 sensores de temperatura, vibración y presión, con una lectura por segundo cada uno. El laboratorio simuló una lectura cada 10 s; aquí diseño para el ritmo real, 500 lecturas/s.
 
