@@ -45,7 +45,7 @@ def tabla_resultados(s: dict[str, str]) -> str:
     bronze, silver, medir = s["02_generar_bronze"], s["04_bronze_a_silver"], s["07_medir"]
 
     def consulta(letra: str) -> tuple[str, str]:
-        return (extraer(rf"^\s+{letra} · .*?([\d.]+) s\s", medir),
+        return (extraer(rf"^\s+{letra} · .*?([\d.]+) s\s", medir).replace(".", ","),
                 extraer(rf"^\s+{letra} · .*? s\s+(\S+)", medir))
 
     a, b, c = consulta("A"), consulta("B"), consulta("C")
@@ -57,12 +57,12 @@ def tabla_resultados(s: dict[str, str]) -> str:
          f"{extraer(r'Duplicados eliminados \.+ (\S+)', silver)}"),
         ("Lecturas válidas en silver", extraer(r"Lecturas válidas en silver \.+ (\S+)", silver)),
         ("Tamaño de silver (MB) y n.º de ficheros", extraer(r"Tamaño silver .*?\.+ (.+)$", silver)),
-        ("Reducción bronze → silver (×)", extraer(r"Reducción \.+ (\S+)", silver)),
+        ("Reducción bronze → silver (×)", extraer(r"Reducción \.+ (\S+)", silver).replace(".", ",")),
         ("Tiempo de la consulta en bronze (s)", f"{a[0]} s"),
         ("Tiempo de la consulta en silver (s) y ficheros leídos", f"{b[0]} s · ficheros: {b[1]}"),
         ("Tiempo de la consulta en gold (s)", f"{c[0]} s"),
     ]
-    return "\n".join(["| Medida | Nuestro valor |", "|---|---|", *(f"| {m} | {v} |" for m, v in filas)])
+    return "\n".join(["| Medida | Mi valor |", "|---|---|", *(f"| {m} | {v} |" for m, v in filas)])
 
 
 def ejecutar_lab() -> None:

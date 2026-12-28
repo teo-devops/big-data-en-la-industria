@@ -1,6 +1,6 @@
 # Enunciado · Lab 5, La Planta Norte en AWS
 
-Resumen de la [guía oficial](guia-lab5.pdf), que manda en caso de duda.
+Resumen de la guía oficial (en el campus), que manda en caso de duda.
 
 ## De la laptop a AWS
 

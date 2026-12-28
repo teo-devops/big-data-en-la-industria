@@ -1,6 +1,7 @@
 # Informe · Lab 5, La Planta Norte en AWS
 
 Autor: Mateo Gil Martinez
+Repositorio: [github.com/teo-devops/big-data-en-la-industria](https://github.com/teo-devops/big-data-en-la-industria) · [código de este laboratorio](https://github.com/teo-devops/big-data-en-la-industria/tree/main/actividades/actividad-05-planta-norte-aws)
 Fecha:
 Ruta elegida (reto / caso propio): reto
 

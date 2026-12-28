@@ -63,3 +63,6 @@ WhatsApp Chat*.txt
 *.feather
 *.h5
 *.pkl
+
+# Guías del profesorado: están en el campus y no se publican
+actividades/*/docs/guia-lab*.pdf

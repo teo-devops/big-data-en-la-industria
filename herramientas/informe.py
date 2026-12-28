@@ -19,14 +19,14 @@ NAVEGADORES = ["google-chrome", "google-chrome-stable", "chromium", "chromium-br
 
 ESTILO_PDF = """
 @page { size: A4; margin: 18mm 16mm; }
-body { font: 10.5pt/1.45 sans-serif; color: #1a1a1a; }
+body { font: 10pt/1.45 sans-serif; color: #1a1a1a; }
 h1 { font-size: 18pt; } h2 { font-size: 13.5pt; margin-top: 1.6em; } h3 { font-size: 11.5pt; }
 h1, h2, h3 { break-after: avoid; }
 table { border-collapse: collapse; width: 100%; margin: .8em 0; }
 th, td { border: 1px solid #bbb; padding: 4px 7px; text-align: left; vertical-align: top; }
 th { background: #eee; } tr { break-inside: avoid; }
 img { max-width: 100%; max-height: 225mm; }
-p:has(+ p > img) { break-after: avoid; }
+p:has(+ p > img), p:has(+ table) { break-after: avoid; }
 code { font-size: 9.5pt; } pre { white-space: pre-wrap; }
 """
 

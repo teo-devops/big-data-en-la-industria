@@ -1,23 +1,24 @@
 # Informe · Lab 3, Lakehouse de la Planta Norte
 
 Autor: Mateo Gil Martinez
-Fecha:
+Repositorio: [github.com/teo-devops/big-data-en-la-industria](https://github.com/teo-devops/big-data-en-la-industria) · [código de este laboratorio](https://github.com/teo-devops/big-data-en-la-industria/tree/main/actividades/actividad-03-lakehouse-planta-norte)
+Fecha: 28/12/2026
 Ruta elegida (base / reto / caso propio): base
 
 ## 1. Tabla de resultados
 
 <!-- auto:resultados -->
-| Medida | Nuestro valor |
+| Medida | Mi valor |
 |---|---|
 | Líneas escritas en bronze | 1.447.055 |
 | Tamaño de bronze (MB) y n.º de ficheros | 236,4 MB en 48 ficheros |
 | Lecturas en cuarentena / duplicados eliminados | 1.189 / 7.061 |
 | Lecturas válidas en silver | 1.438.805 |
 | Tamaño de silver (MB) y n.º de ficheros | 7,3 MB en 10 ficheros |
-| Reducción bronze → silver (×) | 32.5× |
-| Tiempo de la consulta en bronze (s) | 0.217 s |
-| Tiempo de la consulta en silver (s) y ficheros leídos | 0.005 s · ficheros: 1 |
-| Tiempo de la consulta en gold (s) | 0.002 s |
+| Reducción bronze → silver (×) | 32,5× |
+| Tiempo de la consulta en bronze (s) | 0,217 s |
+| Tiempo de la consulta en silver (s) y ficheros leídos | 0,005 s · ficheros: 1 |
+| Tiempo de la consulta en gold (s) | 0,002 s |
 <!-- /auto:resultados -->
 
 ## 2. Capturas

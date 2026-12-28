@@ -18,7 +18,7 @@ lanzan las mismas preguntas, se mide lo que se paga y se deja la cuenta limpia.
 
 | Documento | Contenido |
 |---|---|
-| [Guía oficial (PDF)](docs/guia-lab5.pdf) | Instrucciones paso a paso y solución de problemas |
+| Guía oficial (PDF, en el campus) | Instrucciones paso a paso y solución de problemas |
 | [Enunciado](docs/enunciado.md) | Resumen de tareas, preguntas, rutas y evaluación |
 | [Análisis](docs/analisis.md) | Resultados esperados, coste y problemas del kit |
 | [Automatización](docs/automatizacion.md) | El laboratorio completo con Terraform y Python |

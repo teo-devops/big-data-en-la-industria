@@ -1,7 +1,8 @@
 # Informe · Lab 2, Planta 4.0 en tu laptop
 
 Autor: Mateo Gil Martinez
-Fecha:
+Repositorio: [github.com/teo-devops/big-data-en-la-industria](https://github.com/teo-devops/big-data-en-la-industria) · [código de este laboratorio](https://github.com/teo-devops/big-data-en-la-industria/tree/main/actividades/actividad-02-oltp-nosql-cdc)
+Fecha: 28/12/2026
 
 ## 1. Tabla de tiempos (Parte 2)
 

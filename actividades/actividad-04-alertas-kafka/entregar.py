@@ -175,7 +175,7 @@ def tabla_resultados(s: dict[str, str]) -> str:
          f"{extraer(r'¿Mismo resultado\? (\w+)', s['reproceso'])} · "
          f"{extraer(r'Tardías: .*· (\S+) en el reproceso', s['retraso0'])}"),
     ]
-    return "\n".join(["| Medida | Nuestro valor |", "|---|---|", *(f"| {m} | {v} |" for m, v in filas)])
+    return "\n".join(["| Medida | Mi valor |", "|---|---|", *(f"| {m} | {v} |" for m, v in filas)])
 
 
 def ejecutar_lab(conservar: bool) -> None:

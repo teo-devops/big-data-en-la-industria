@@ -1,6 +1,6 @@
 # Enunciado · Lab 3, Lakehouse de la Planta Norte
 
-Resumen de la [guía oficial](guia-lab3.pdf), que manda en caso de duda.
+Resumen de la guía oficial (en el campus), que manda en caso de duda.
 
 ## Zonas
 

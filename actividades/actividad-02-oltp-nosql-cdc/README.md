@@ -15,7 +15,7 @@ partir de sus patrones de acceso y se capturan cambios (CDC) en ambos motores.
 
 | Documento | Contenido |
 |---|---|
-| [Guía oficial (PDF)](docs/guia-lab2.pdf) | Instrucciones completas, valores de referencia y solución de problemas |
+| Guía oficial (PDF, en el campus) | Instrucciones completas, valores de referencia y solución de problemas |
 | [Enunciado](docs/enunciado.md) | Resumen de tareas, preguntas y entregable |
 | [Informe](reports/informe.md) | Resultados y borrador de las respuestas |
 | [README del kit](docs/readme-kit.md) | El original de `../../zip/lab2-local.zip` |

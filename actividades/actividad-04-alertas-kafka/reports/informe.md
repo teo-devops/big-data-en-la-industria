@@ -1,13 +1,14 @@
 # Informe · Lab 4, Alertas en tiempo real con Kafka
 
 Autor: Mateo Gil Martinez
-Fecha:
+Repositorio: [github.com/teo-devops/big-data-en-la-industria](https://github.com/teo-devops/big-data-en-la-industria) · [código de este laboratorio](https://github.com/teo-devops/big-data-en-la-industria/tree/main/actividades/actividad-04-alertas-kafka)
+Fecha: 28/12/2026
 Ruta elegida (base / reto / caso propio): base y caso propio (Planta Norte)
 
 ## 1. Tabla de resultados
 
 <!-- auto:resultados -->
-| Medida | Nuestro valor |
+| Medida | Mi valor |
 |---|---|
 | Modo de trabajo | Kafka |
 | Lecturas enviadas / duplicadas / retrasadas | 120.613 / 613 / 2.343 |
@@ -110,18 +111,7 @@ Región de Irlanda (`eu-west-1`), en dólares y sin impuestos. Precios de las li
 | `05_al_lago.py` | Amazon Data Firehose | Agrupa por tamaño o tiempo y entrega en S3 sin código propio |
 | `07_orquestar.py` | Step Functions o MWAA (Airflow) | Programación, historial y avisos de fallo |
 
-## 6. Ruta reto
-<!-- opcional -->
-
-### R1 · Dos detectores
-
-### R2 · Esperar más
-
-### R3 · Ventanas largas
-
-### R4 · Regla nueva
-
-## 7. Ruta caso propio: borrador del H4
+## 6. Ruta caso propio: borrador del H4
 <!-- opcional -->
 <!-- BORRADOR: revisadlo y pasadlo a vuestras palabras antes de entregar -->
 
@@ -146,3 +136,14 @@ Mi caso es la Planta Norte: 5 líneas y 500 sensores de temperatura, vibración 
 **Por qué Kinesis y no MSK.** El caudal es pequeño (500 registros/s y 69,5 KB/s) y cabe en 1 shard, que admite 1.000 registros/s. No hay que dimensionar brokers. MSK interesaría si la planta ya usara Kafka. Con un solo shard no hay margen para que se duplique el número de sensores: habría que añadir otro (unos 12 dólares más al mes).
 
 **Coste.** Los ≈ 230 dólares al mes del apartado 4 no incluyen Managed Flink, SNS ni Step Functions, que habría que sumar.
+
+## 7. Ruta reto
+<!-- opcional -->
+
+### R1 · Dos detectores
+
+### R2 · Esperar más
+
+### R3 · Ventanas largas
+
+### R4 · Regla nueva

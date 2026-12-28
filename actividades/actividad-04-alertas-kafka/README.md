@@ -16,7 +16,7 @@ lecturas en el lago del Lab 3 sin perder ni duplicar datos aunque se caiga.
 
 | Documento | Contenido |
 |---|---|
-| [Guía oficial (PDF)](docs/guia-lab4.pdf) | Instrucciones, valores de referencia, retos y evaluación |
+| Guía oficial (PDF, en el campus) | Instrucciones, valores de referencia, retos y evaluación |
 | [Informe](reports/informe.md) | Resultados y borrador de las respuestas |
 | [README del kit](lab4-local/README.md) | El original de `../../zip/lab4-local.zip` |
 

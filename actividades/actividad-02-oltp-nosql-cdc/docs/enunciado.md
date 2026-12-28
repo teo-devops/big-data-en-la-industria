@@ -1,6 +1,6 @@
 # Enunciado · Lab 2 local, Planta 4.0 en tu laptop
 
-Resumen de la [guía oficial](guia-lab2.pdf), que manda en caso de duda.
+Resumen de la guía oficial (en el campus), que manda en caso de duda.
 
 ## Parte 1 · ¿Cuántos datos genera una planta?
 
